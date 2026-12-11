@@ -45,7 +45,11 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
-bool insertTitle(title_t *t) {
+/*
+ * Title coming from main, title count keeps track of titles in the array
+ *
+ */
+bool insertTitle(title_t *t, int *titlesCount) {
     FILE *fptr = fopen("../db/titles.txt", "a");
 
     if (fptr == NULL) {
@@ -54,6 +58,28 @@ bool insertTitle(title_t *t) {
         return false;
     }
 
+    // assign ID
+    // TODO: rework with array after testing
+    t->id = *titlesCount;
 
+    // ask for title name
+    printf("Enter title name (prohibited character: '|'): ");
+    //! use fgets() to prevent buffer overflow
+    fgets(t->name, TITLE_NAME_LEN, fptr);
+    //! remove trailing new line
+    t->name[strcspn(t->name, "\n")] = 0;
+
+    /*
+     TODO:
+        1. Handle type (movie/series)
+        2. handle release year
+        3. handle genre
+        4. handle director
+        5. handle duration (if movie - minutes, else if series - episodes)
+     */
+
+    //WORK ABOVE THIS LINE:  if all good, done things below
+    (*titlesCount)++;
+    fclose(fptr);
     return true;
 }

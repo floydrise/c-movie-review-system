@@ -19,12 +19,12 @@ typedef struct title {
 } title_t;
 
 void createTitle(title_t *t, int id, const char *name, titleType type, int releaseYear,
-                  const char *genre,
-                  const char *director,
-                  int duration);
+                 const char *genre,
+                 const char *director,
+                 int duration);
 
 void printTitle(const title_t *t);
 
-bool insertTitle(title_t *t);
+bool insertTitle(title_t *t, int *titlesCount);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
