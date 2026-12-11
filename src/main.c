@@ -48,7 +48,6 @@ void display_administration_menu() {
 int main() {
     user_t users[USERS_MAX_SIZE];
     int userCount;
-
     if (getAllUsers(users, &userCount)) {
         for (int i = 0; i < userCount; ++i) {
             printUser(&users[i]);
