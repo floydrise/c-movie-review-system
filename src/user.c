@@ -23,7 +23,8 @@ void printUser(const user_t *user) {
 bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     FILE *fp = fopen("../db/users.txt", "a");
     if (fp == NULL) {
-        fprintf(stderr, "Error when opening file users.txt!");
+        fprintf(stderr, "ERROR: Could not open file users.txt!");
+        fclose(fp);
         return false;
     }
 
@@ -40,8 +41,11 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
 
     // verify email is unique
     for (int i = 0; i < *userCount; ++i) {
-        fprintf(stderr, "The email for the new user exists!");
-        if (strcmp(user->email, users[i].email) != 0) return false;
+        if (strcmp(user->email, users[i].email) != 0) {
+            fprintf(stderr, "ERROR: The email for the new user exists!");
+            fclose(fp);
+            return false;
+        };
     }
 
     fprintf(fp, "%d|%s|%s\n", *userCount, user->name, user->email);
@@ -56,7 +60,8 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
 bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount) {
     FILE *fptr = fopen("../db/users.txt", "r");
     if (fptr == NULL) {
-        printf("Error when opening the file!");
+        fprintf(stderr, "ERROR: Could not open users.txt!");
+        fclose(fptr);
         return false;
     }
 

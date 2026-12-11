@@ -44,3 +44,16 @@ void printTitle(const title_t *t) {
     printf("Director: %s\n", t->director);
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
+
+bool insertTitle(title_t *t) {
+    FILE *fptr = fopen("../db/titles.txt", "a");
+
+    if (fptr == NULL) {
+        fprintf(stderr, "Could not opern titles.txt");
+        fclose(fptr);
+        return false;
+    }
+
+
+    return true;
+}

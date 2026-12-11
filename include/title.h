@@ -25,4 +25,6 @@ void createTitle(title_t *t, int id, const char *name, titleType type, int relea
 
 void printTitle(const title_t *t);
 
+bool insertTitle(title_t *t);
+
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
