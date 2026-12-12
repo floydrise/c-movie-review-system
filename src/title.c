@@ -62,7 +62,7 @@ bool insertTitle(title_t *t, int *titlesCount) {
     FILE *fptr = fopen("../db/titles.txt", "a");
 
     if (fptr == NULL) {
-        fprintf(stderr, "Could not opern titles.txt");
+        fprintf(stderr, "Could not open titles.txt");
         fclose(fptr);
         return false;
     }
