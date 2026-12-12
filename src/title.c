@@ -121,10 +121,14 @@ bool insertTitle(title_t *t, int *titlesCount) {
         t->genre[strcspn(t->genre, "\n")] = 0;
         //?
     }
-    // TODO: handle director
-    {
 
+    // handle director
+    {
+        printf("Enter director: ");
+        fgets(t->director, TITLE_DIRECTOR_LEN, stdin);
+        t->director[strcspn(t->director, "\n")] = 0;
     }
+
     // TODO: handle duration (if movie - minutes, else if series - episodes)
 
     //WORK ABOVE THIS LINE:  if all good, do things below
