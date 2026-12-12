@@ -3,6 +3,8 @@
 #include <string.h>
 #include <time.h>
 
+#include "../include/utils.h"
+
 /*
  * This function can be used to create a new title
  */
@@ -52,6 +54,7 @@ void takeTitleTypeInput(int *inTitleType) {
     printf("2. Series\n");
     printf("Choice: ");
     scanf("%d", inTitleType);
+    clearBuffer();
 }
 
 /*
@@ -59,58 +62,91 @@ void takeTitleTypeInput(int *inTitleType) {
  *
  */
 bool insertTitle(title_t *t, int *titlesCount) {
+    // open file
     FILE *fptr = fopen("../db/titles.txt", "a");
 
+    // assert file opened properly
     if (fptr == NULL) {
         fprintf(stderr, "Could not opern titles.txt");
         fclose(fptr);
         return false;
     }
 
-    // assign ID
+    // handle ID
     // TODO: rework with array after testing
     t->id = *titlesCount;
 
-    // ask for title name
-    printf("Enter title name (prohibited character: '|'): ");
-    //! use fgets() to prevent buffer overflow
-    fgets(t->name, TITLE_NAME_LEN, fptr);
-    //! remove trailing new line - https://www.geeksforgeeks.org/c/strcspn-in-c/
-    t->name[strcspn(t->name, "\n")] = 0;
+    // handle title name
+    {
+        printf("Enter title name (prohibited character: '|'): ");
+        //! use fgets() to prevent buffer overflow
+        fgets(t->name, TITLE_NAME_LEN, stdin);
+        //! remove trailing new line - https://www.geeksforgeeks.org/c/strcspn-in-c/
+        t->name[strcspn(t->name, "\n")] = 0;
+    }
 
     // handle type (movie/series)
-    int inTitleType = 0;
-    takeTitleTypeInput(&inTitleType);
-    while (inTitleType != 1 && inTitleType != 2) {
-        printf("\nInvalid input!\n");
+    {
+        int inTitleType = 0;
         takeTitleTypeInput(&inTitleType);
-    }
-    t->type = inTitleType == 1 ? typeMovie : typeSeries;
-
-    // TODO: handle release year
-    // get current year - https://www.w3schools.com/c/c_date_time.php
-    time_t now = time(nullptr);
-    const struct tm *time = localtime(&now);
-    int inReleaseyear = 0;
-
-    printf("Enter release year (1900 - %d): ", time->tm_year + 1900);
-    scanf("%d", &inReleaseyear);
-
-
-    while (inReleaseyear < 1900 || inReleaseyear > time->tm_year + 1900) {
-        printf("Invalid input!\n");
-        printf("Enter release year (1900 - %d): ", time->tm_year + 1900);
-        scanf("%d", &inReleaseyear);
+        while (inTitleType != 1 && inTitleType != 2) {
+            printf("\nInvalid input!\n");
+            takeTitleTypeInput(&inTitleType);
+        }
+        t->type = inTitleType == 1 ? typeMovie : typeSeries;
     }
 
-    t->releaseYear = inReleaseyear;
+    //handle release year
+    {
+        // get current year - https://www.w3schools.com/c/c_date_time.php
+        time_t now = time(nullptr);
+        const struct tm *localNow = localtime(&now);
+        int inReleaseyear = 0;
+        const int currentYear = localNow->tm_year + 1900;
+        while (true) {
+            printf("Enter release year (1900 - %d): ", currentYear);
+            scanf("%d", &inReleaseyear);
+            clearBuffer();
+            if (inReleaseyear < 1900 || inReleaseyear > currentYear) {
+                printf("Invalid input!\n");
+            } else {
+                break;
+            }
+        }
 
-    // TODO: handle genre
-    
-    // TODO: handle director
-    // TODO: handle duration (if movie - minutes, else if series - episodes)
+        t->releaseYear = inReleaseyear;
+    }
 
-    //WORK ABOVE THIS LINE:  if all good, done things below
+    //handle genre
+    {
+        printf("Enter genre: ");
+        fgets(t->genre, TITLE_GENRE_LEN, stdin);
+        //! remove trailling new char
+        t->genre[strcspn(t->genre, "\n")] = 0;
+    }
+
+    // handle director
+    {
+        printf("Enter director: ");
+        fgets(t->director, TITLE_DIRECTOR_LEN, stdin);
+        t->director[strcspn(t->director, "\n")] = 0;
+    }
+
+    // handle duration (if movie - minutes, else if series - episodes)
+    {
+        printf("Enter duration (number): ");
+        scanf("%d", &t->duration);
+        clearBuffer();
+    }
+
+    fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d",
+            t->id,
+            t->name,
+            t->type == typeMovie ? "movie" : "series",
+            t->releaseYear,
+            t->genre,
+            t->director, t->duration);
+    //WORK ABOVE THIS LINE:  if all good, do things below
     (*titlesCount)++;
     fclose(fptr);
     return true;
