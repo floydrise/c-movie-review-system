@@ -3,6 +3,8 @@
 #include <string.h>
 #include <time.h>
 
+#include "../include/utils.h"
+
 /*
  * This function can be used to create a new title
  */
@@ -52,6 +54,7 @@ void takeTitleTypeInput(int *inTitleType) {
     printf("2. Series\n");
     printf("Choice: ");
     scanf("%d", inTitleType);
+    clearBuffer();
 }
 
 /*
@@ -77,7 +80,7 @@ bool insertTitle(title_t *t, int *titlesCount) {
     {
         printf("Enter title name (prohibited character: '|'): ");
         //! use fgets() to prevent buffer overflow
-        fgets(t->name, TITLE_NAME_LEN, fptr);
+        fgets(t->name, TITLE_NAME_LEN, stdin);
         //! remove trailing new line - https://www.geeksforgeeks.org/c/strcspn-in-c/
         t->name[strcspn(t->name, "\n")] = 0;
     }
@@ -103,6 +106,7 @@ bool insertTitle(title_t *t, int *titlesCount) {
         while (true) {
             printf("Enter release year (1900 - %d): ", currentYear);
             scanf("%d", &inReleaseyear);
+            clearBuffer();
             if (inReleaseyear < 1900 || inReleaseyear > currentYear) {
                 printf("Invalid input!\n");
             } else {
@@ -119,7 +123,6 @@ bool insertTitle(title_t *t, int *titlesCount) {
         fgets(t->genre, TITLE_GENRE_LEN, stdin);
         //! remove trailling new char
         t->genre[strcspn(t->genre, "\n")] = 0;
-        //?
     }
 
     // handle director
@@ -129,8 +132,20 @@ bool insertTitle(title_t *t, int *titlesCount) {
         t->director[strcspn(t->director, "\n")] = 0;
     }
 
-    // TODO: handle duration (if movie - minutes, else if series - episodes)
+    // handle duration (if movie - minutes, else if series - episodes)
+    {
+        printf("Enter duration (number): ");
+        scanf("%d", &t->duration);
+        clearBuffer();
+    }
 
+    fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d",
+            t->id,
+            t->name,
+            t->type == typeMovie ? "movie" : "series",
+            t->releaseYear,
+            t->genre,
+            t->director, t->duration);
     //WORK ABOVE THIS LINE:  if all good, do things below
     (*titlesCount)++;
     fclose(fptr);

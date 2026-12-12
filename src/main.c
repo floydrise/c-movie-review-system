@@ -63,7 +63,9 @@ int main() {
     }
     printf("Next available id: %d\n", userCount);*/
 
-
+    title_t t = {0};
+    int titlesCount = 0;
+    insertTitle(&t, &titlesCount);
 
     return 0;
 }
