@@ -5,9 +5,6 @@
 
 #include "../include/utils.h"
 
-/*
- * This function can be used to create a new title
- */
 void createTitle(title_t *t, const int id, const char *name, const titleType type, const int releaseYear,
                  const char *genre,
                  const char *director,
@@ -33,10 +30,6 @@ void createTitle(title_t *t, const int id, const char *name, const titleType typ
     t->duration = duration;
 }
 
-/*
- * This function can be used to print a title
- * Accepts a pointer
- */
 void printTitle(const title_t *t) {
     printf("\n*** TITLE ***\n");
     printf("ID: %d\n", t->id);
@@ -48,10 +41,6 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
-/*
- * Title coming from main, title count keeps track of titles in the array
- *
- */
 bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
     // open file
     FILE *fptr = fopen("../db/titles.txt", "a");
