@@ -43,14 +43,14 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
 
     // verify email is unique
     for (int i = 0; i < *userCount; ++i) {
-        if (strcmp(user->email, users[i].email) != 0) {
+        if (strcmp(user->email, users[i].email) == 0) {
             fprintf(stderr, "ERROR: The email for the new user exists!");
             fclose(fp);
             return false;
         };
     }
 
-    fprintf(fp, "%d|%s|%s\n", *userCount, user->name, user->email);
+    fprintf(fp, "%d|%s|%s\n", user->id, user->name, user->email);
 
     users[*userCount] = *user;
     (*userCount)++;
@@ -70,7 +70,7 @@ bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount) {
     *userCount = 0;
 
     while (*userCount < USERS_MAX_SIZE) {
-        const int result = fscanf(fptr, "%d|%99[^|\n]|%99[^|\n]s", &users[*userCount].id, users[*userCount].name,
+        const int result = fscanf(fptr, "%d|%99[^|\n]|%99[^|\n]", &users[*userCount].id, users[*userCount].name,
                                   users[*userCount].email);
 
         if (result == EOF) {

@@ -1,6 +1,7 @@
 #include "../include/title.h"
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 
 /*
  * This function can be used to create a new title
@@ -12,7 +13,7 @@ void createTitle(title_t *t, const int id, const char *name, const titleType typ
     t->id = id;
 
     /*
-     * Use strncpy to prevent buffer overflow and undefined behaviour
+     * Useing strncpy to prevent buffer overflow and undefined behaviour
      * More info on: https://www.geeksforgeeks.org/c/strncpy-function-in-c/
      */
     strncpy(t->name, name, TITLE_NAME_LEN - 1);
@@ -45,6 +46,14 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
+void takeTitleTypeInput(int *inTitleType) {
+    printf("Select title type\n");
+    printf("1. Movie\n");
+    printf("2. Series\n");
+    printf("Choice: ");
+    scanf("%d", inTitleType);
+}
+
 /*
  * Title coming from main, title count keeps track of titles in the array
  *
@@ -66,17 +75,40 @@ bool insertTitle(title_t *t, int *titlesCount) {
     printf("Enter title name (prohibited character: '|'): ");
     //! use fgets() to prevent buffer overflow
     fgets(t->name, TITLE_NAME_LEN, fptr);
-    //! remove trailing new line
+    //! remove trailing new line - https://www.geeksforgeeks.org/c/strcspn-in-c/
     t->name[strcspn(t->name, "\n")] = 0;
 
-    /*
-     TODO:
-        1. Handle type (movie/series)
-        2. handle release year
-        3. handle genre
-        4. handle director
-        5. handle duration (if movie - minutes, else if series - episodes)
-     */
+    // handle type (movie/series)
+    int inTitleType = 0;
+    takeTitleTypeInput(&inTitleType);
+    while (inTitleType != 1 && inTitleType != 2) {
+        printf("\nInvalid input!\n");
+        takeTitleTypeInput(&inTitleType);
+    }
+    t->type = inTitleType == 1 ? typeMovie : typeSeries;
+
+    // TODO: handle release year
+    // get current year - https://www.w3schools.com/c/c_date_time.php
+    time_t now = time(nullptr);
+    const struct tm *time = localtime(&now);
+    int inReleaseyear = 0;
+
+    printf("Enter release year (1900 - %d): ", time->tm_year + 1900);
+    scanf("%d", &inReleaseyear);
+
+
+    while (inReleaseyear < 1900 || inReleaseyear > time->tm_year + 1900) {
+        printf("Invalid input!\n");
+        printf("Enter release year (1900 - %d): ", time->tm_year + 1900);
+        scanf("%d", &inReleaseyear);
+    }
+
+    t->releaseYear = inReleaseyear;
+
+    // TODO: handle genre
+    
+    // TODO: handle director
+    // TODO: handle duration (if movie - minutes, else if series - episodes)
 
     //WORK ABOVE THIS LINE:  if all good, done things below
     (*titlesCount)++;

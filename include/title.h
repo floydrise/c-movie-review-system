@@ -6,7 +6,7 @@
 #define TITLE_DIRECTOR_LEN 100
 
 
-typedef enum titleType { typeMovie, typeSeries } titleType;
+typedef enum titleType : int { typeMovie = 1, typeSeries } titleType;
 
 typedef struct title {
     int id;
@@ -26,5 +26,6 @@ void createTitle(title_t *t, int id, const char *name, titleType type, int relea
 void printTitle(const title_t *t);
 
 bool insertTitle(title_t *t, int *titlesCount);
+void takeTitleTypeInput(int *inTitleType);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

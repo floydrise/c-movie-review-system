@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <time.h>
 
 #include "../include/rating.h"
 #include "../include/title.h"
@@ -47,7 +48,7 @@ void display_administration_menu() {
 
 int main() {
     user_t users[USERS_MAX_SIZE];
-    int userCount;
+    int userCount = 0;
     if (getAllUsers(users, &userCount)) {
         for (int i = 0; i < userCount; ++i) {
             printUser(&users[i]);
@@ -61,5 +62,6 @@ int main() {
         printUser(&users[i]);
     }
     printf("Next available id: %d\n", userCount);
+
     return 0;
 }
