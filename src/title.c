@@ -67,7 +67,7 @@ bool insertTitle(title_t *t, int *titlesCount) {
 
     // assert file opened properly
     if (fptr == NULL) {
-        fprintf(stderr, "Could not opern titles.txt");
+        fprintf(stderr, "Could not open titles.txt");
         fclose(fptr);
         return false;
     }

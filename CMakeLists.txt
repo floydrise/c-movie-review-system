@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 4.3.1)
 project(ratingPlatformProject C)
 
 set(CMAKE_C_STANDARD 23)
@@ -12,3 +12,6 @@ add_executable(ratingPlatformProject src/main.c
         include/rating.h
         src/utils.c
         include/utils.h)
+        include/menus.h
+        src/menus.c
+)
