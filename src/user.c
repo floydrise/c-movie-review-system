@@ -25,7 +25,6 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     if (fp == NULL) {
         //! use fprintf() to print to the error stream
         fprintf(stderr, "ERROR: Could not open file users.txt!");
-        fclose(fp);
         return false;
     }
 

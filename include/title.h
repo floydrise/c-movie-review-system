@@ -4,6 +4,7 @@
 #define TITLE_NAME_LEN 100
 #define TITLE_GENRE_LEN 50
 #define TITLE_DIRECTOR_LEN 100
+#define TITLES_MAX_SIZE 100
 
 
 typedef enum titleType : int { typeMovie = 1, typeSeries } titleType;
@@ -25,7 +26,6 @@ void createTitle(title_t *t, int id, const char *name, titleType type, int relea
 
 void printTitle(const title_t *t);
 
-bool insertTitle(title_t *t, int *titlesCount);
-void takeTitleTypeInput(int *inTitleType);
+bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

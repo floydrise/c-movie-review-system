@@ -48,33 +48,22 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
-void takeTitleTypeInput(int *inTitleType) {
-    printf("Select title type\n");
-    printf("1. Movie\n");
-    printf("2. Series\n");
-    printf("Choice: ");
-    scanf("%d", inTitleType);
-    clearBuffer();
-}
-
 /*
  * Title coming from main, title count keeps track of titles in the array
  *
  */
-bool insertTitle(title_t *t, int *titlesCount) {
+bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
     // open file
     FILE *fptr = fopen("../db/titles.txt", "a");
 
     // assert file opened properly
     if (fptr == NULL) {
         fprintf(stderr, "Could not open titles.txt");
-        fclose(fptr);
         return false;
     }
 
     // handle ID
-    // TODO: rework with array after testing
-    t->id = *titlesCount;
+    t->id = (*titlesCount > 0) ? titles[*titlesCount - 1].id + 1 : 0;
 
     // handle title name
     {
@@ -88,10 +77,18 @@ bool insertTitle(title_t *t, int *titlesCount) {
     // handle type (movie/series)
     {
         int inTitleType = 0;
-        takeTitleTypeInput(&inTitleType);
-        while (inTitleType != 1 && inTitleType != 2) {
-            printf("\nInvalid input!\n");
-            takeTitleTypeInput(&inTitleType);
+        while (true) {
+            printf("Select title type\n");
+            printf("1. Movie\n");
+            printf("2. Series\n");
+            printf("Choice: ");
+            scanf("%d", &inTitleType);
+            clearInpBuffer();
+            if (inTitleType != 1 && inTitleType != 2) {
+                printf("\nInvalid input!\n");
+            } else {
+                break;
+            }
         }
         t->type = inTitleType == 1 ? typeMovie : typeSeries;
     }
@@ -106,7 +103,7 @@ bool insertTitle(title_t *t, int *titlesCount) {
         while (true) {
             printf("Enter release year (1900 - %d): ", currentYear);
             scanf("%d", &inReleaseyear);
-            clearBuffer();
+            clearInpBuffer();
             if (inReleaseyear < 1900 || inReleaseyear > currentYear) {
                 printf("Invalid input!\n");
             } else {
@@ -136,17 +133,21 @@ bool insertTitle(title_t *t, int *titlesCount) {
     {
         printf("Enter duration (number): ");
         scanf("%d", &t->duration);
-        clearBuffer();
+        clearInpBuffer();
     }
 
-    fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d",
+    // write to titles.txt
+    fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d\n",
             t->id,
             t->name,
             t->type == typeMovie ? "movie" : "series",
             t->releaseYear,
             t->genre,
             t->director, t->duration);
-    //WORK ABOVE THIS LINE:  if all good, do things below
+
+    // add to array
+    titles[*titlesCount] = *t;
+
     (*titlesCount)++;
     fclose(fptr);
     return true;
