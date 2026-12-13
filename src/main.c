@@ -8,47 +8,27 @@
 #include "../include/menus.h"
 
 
-int main() {
-    displayMainMenu();
-    // user_t users[USERS_MAX_SIZE];
-    // int userCount = 0;
-    // if(getAllUsers(users, &userCount)) {
-    //     for (int i = 0; i < userCount; ++i) {
-    //         printUser(&users[i]);
-    //     }
-    //     printf("Next available id: %d\n", userCount);
-    // }
-    //
-    // user_t u = {0};
-    //
-    // insertUser(&u, users, &userCount);
-    //
-    // for(int i = 0;i<userCount;++i){
-    //     printUser(&users[i]);
-    // }
-    // printf("Next available id: %d\n", userCount);
 
-    return 0;
-}
 
 int main() {
-    /*user_t users[USERS_MAX_SIZE];
+    user_t users[USERS_MAX_SIZE];
     int userCount = 0;
     if (getAllUsers(users, &userCount)) {
-        for (int i = 0; i < userCount; ++i) {
-            printUser(&users[i]);
-        }
-        printf("Next available id: %d\n", userCount);
+         printAllUsers(users,userCount);
     }
+    deleteUser(users,"b@b.bg",&userCount);
+printf("DELETED\n");
+    printAllUsers(users,userCount);
+
     user_t u = {0};
-    insertUser(&u, users, &userCount);
 
-    for (int i = 0; i < userCount; ++i) {
-        printUser(&users[i]);
-    }
-    printf("Next available id: %d\n", userCount);*/
+   insertUser(&u, users, &userCount);
 
-    title_t t = {0};
-    int titlesCount = 0;
-    insertTitle(&t, &titlesCount);
+printf("New\n");
 
+    printAllUsers(users,userCount);
+
+    // title_t t = {0};
+    // int titlesCount = 0;
+    // insertTitle(&t, &titlesCount);
+}
