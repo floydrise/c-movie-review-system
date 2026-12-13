@@ -49,12 +49,13 @@ void printTitle(const title_t *t) {
 }
 
 void takeTitleTypeInput(int *inTitleType) {
+    //menus need to be in a loop
     printf("Select title type\n");
     printf("1. Movie\n");
     printf("2. Series\n");
     printf("Choice: ");
-    scanf("%d", inTitleType);
-    clearBuffer();
+   int result= scanf("%d", inTitleType);
+    clearBuffer(result);
 }
 
 /*
@@ -105,8 +106,8 @@ bool insertTitle(title_t *t, int *titlesCount) {
         const int currentYear = localNow->tm_year + 1900;
         while (true) {
             printf("Enter release year (1900 - %d): ", currentYear);
-            scanf("%d", &inReleaseyear);
-            clearBuffer();
+            int result =scanf("%d", &inReleaseyear);
+            clearBuffer(result);
             if (inReleaseyear < 1900 || inReleaseyear > currentYear) {
                 printf("Invalid input!\n");
             } else {
@@ -135,8 +136,8 @@ bool insertTitle(title_t *t, int *titlesCount) {
     // handle duration (if movie - minutes, else if series - episodes)
     {
         printf("Enter duration (number): ");
-        scanf("%d", &t->duration);
-        clearBuffer();
+       int result= scanf("%d", &t->duration);
+        clearBuffer(result);
     }
 
     fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d",
