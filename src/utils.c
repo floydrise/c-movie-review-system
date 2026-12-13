@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 
-void clearBuffer(int result) {
+void clearBufferIntegers(int result) {
     //scanf returns 0 if doesnt find a match
     if (result != 1) {
         printf("Invalid input. Please enter a number.\n");
@@ -13,7 +13,7 @@ void clearBuffer(int result) {
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-void clearInpBuffer() {
+void clearBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }

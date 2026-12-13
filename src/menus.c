@@ -7,6 +7,7 @@
 
 
 void displayMainMenu() {
+    //TODO make it pass variables
     int mode = 0;
 
     do {
@@ -18,31 +19,30 @@ void displayMainMenu() {
         printf("5. Exit\n");
         printf("Choose an option from the Menu: \n");
         int result = scanf("%d", &mode);
-
-        clearBuffer(result);
+        clearBufferIntegers(result);
 
         switch (mode) {
             case 1:
                 displayTitlesMenu();
                 return;
 
-            case 2:
-                displayRatingsMenu();
-                return;
+            // case 2:
+            //     displayRatingsMenu();
+            //     return;
 
             case 3:
                 displayStatisticsMenu();
                 return;
-
-            case 4: displayAdministrationMenu();
-                return;
+            //TODO displayAdministrationMenu() needs passed variable
+            //case 4: displayAdministrationMenu();
+            //  return;
 
             case 5:
                 exit(0);
 
-            default: printf("Invalid input. Please enter a number from 1 to 5!\n");
+            default: printf("Enter a number from 1 to 5!\n");
         }
-    } while (mode >= 1 && mode <= 5);
+    } while (mode < 1 || mode > 5);
 }
 
 void displayTitlesMenu() {
@@ -54,13 +54,35 @@ void displayTitlesMenu() {
         printf("3. List reviews of a title\n");
         printf("4. Back\n");
         int result = scanf("%d", &mode);
-        clearBuffer(result);
-    } while (mode >= 1 && mode <= 4);
+        clearBufferIntegers(result);
+    } while (mode < 1 || mode > 4);
 }
 
 
-void displayRatingsMenu() {
+void displayRatingsMenu(user_t users[USERS_MAX_SIZE], const int *userCount) {
     // TODO: [email identification] the program asks for the user's email address
+    int found = false;
+    char email[50];
+
+    do {
+        printf("Enter your email: ");
+        scanf(" %49[^\n]", email);
+        clearBuffer();
+
+        for (int i = 0; i < *userCount; i++) {
+            if (strcmp(email, users[i].email) == 0) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            printf("No user found!\n");
+        }
+    } while (found == false);
+
+    printf("Welcome!\n");
+    
     int mode = 0;
     do {
         printf("\n*** Ratings ***\n");
@@ -69,8 +91,8 @@ void displayRatingsMenu() {
         printf("3. Back\n");
 
         int result = scanf("%d", &mode);
-        clearBuffer(result);
-    } while (mode >= 1 && mode <= 3);
+        clearBufferIntegers(result);
+    } while (mode < 1 || mode > 3);
 }
 
 void displayStatisticsMenu() {
@@ -78,20 +100,22 @@ void displayStatisticsMenu() {
     // TODO: Everything
 }
 
-void displayAdministrationMenu() {
+void displayAdministrationMenu(user_t *u, user_t users[USERS_MAX_SIZE], int *userCount, title_t *t,
+                               title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
     int mode = 0;
     char input[50];
+
     char correctPassword[5] = "aaaa";
+
     do {
         printf("Enter password:");
-        scanf("%4s", input);
+        scanf(" %49[^\n]", input);
 
         // Clear the invalid characters from the input buffer until newline
-        int c;
-        while ((c = getchar()) != '\n' && c != EOF);
+        clearBuffer();
 
         if (strcmp(input, correctPassword) == 0) {
-            printf("Access granted!");
+            printf("Access granted!\n");
         } else {
             printf("Wrong password!\n");
         }
@@ -108,6 +132,32 @@ void displayAdministrationMenu() {
         printf("6. Back\n");
 
         int result = scanf("%d", &mode);
-        clearBuffer(result);
-    } while (mode >= 1 && mode <= 6);
+        clearBufferIntegers(result);
+        int titlesId, userId;
+        switch (mode) {
+            case 1:
+                insertTitle(t, titles, titlesCount);
+                break;
+            case 2:
+                printf("Enter title's ID to delete it:\n");
+                clearBufferIntegers(scanf("%d", &titlesId));
+                deleteTitleById(titles, titlesId, titlesCount);
+                break;
+            case 3:
+                insertUser(u, users, userCount);
+                break;
+            case 4:
+                printAllUsers(users, userCount);
+                break;
+            case 5:
+                printf("Enter user's ID to delete it:\n");
+                clearBufferIntegers(scanf("%d", &userId));
+                deleteUser(users, userId, userCount);
+                break;
+            case 6:
+                displayMainMenu();
+                return;
+        }
+        mode = 0;
+    } while (mode < 1 || mode > 6);
 }
