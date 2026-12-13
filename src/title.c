@@ -41,7 +41,11 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
+
 bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
+    int res;
+    int mode = 0;
+
     // open file
     FILE *fptr = fopen("../db/titles.txt", "a");
 
@@ -59,55 +63,53 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
         printf("Enter title name (prohibited character: '|'): ");
         //! use fgets() to prevent buffer overflow
         fgets(t->name, TITLE_NAME_LEN, stdin);
-        //! remove trailing new line - https://www.geeksforgeeks.org/c/strcspn-in-c/
+        //! remove trailing new line
         t->name[strcspn(t->name, "\n")] = 0;
     }
 
     // handle type (movie/series)
     {
-        int inTitleType = 0;
-        while (true) {
+        do {
             printf("Select title type\n");
             printf("1. Movie\n");
             printf("2. Series\n");
             printf("Choice: ");
-            scanf("%d", &inTitleType);
-            clearInpBuffer();
-            if (inTitleType != 1 && inTitleType != 2) {
-                printf("\nInvalid input!\n");
-            } else {
-                break;
-            }
-        }
-        t->type = inTitleType == 1 ? typeMovie : typeSeries;
+
+            res = scanf("%d", &mode);
+            clearBuffer(res);
+        } while (res != 1 || mode < 1 || mode > 2);
+
+        t->type = mode == 1 ? typeMovie : typeSeries;
     }
 
-    //handle release year
+    // handle release year
     {
-        // get current year - https://www.w3schools.com/c/c_date_time.php
-        time_t now = time(nullptr);
+        // get current year
+        time_t now = time(NULL);
         const struct tm *localNow = localtime(&now);
-        int inReleaseyear = 0;
-        const int currentYear = localNow->tm_year + 1900;
-        while (true) {
-            printf("Enter release year (1900 - %d): ", currentYear);
-            scanf("%d", &inReleaseyear);
-            clearInpBuffer();
-            if (inReleaseyear < 1900 || inReleaseyear > currentYear) {
-                printf("Invalid input!\n");
-            } else {
-                break;
-            }
-        }
 
-        t->releaseYear = inReleaseyear;
+        int inReleaseYear = 0;
+        const int currentYear = localNow->tm_year + 1900;
+
+        do {
+            printf("Enter release year (1900 - %d): ", currentYear);
+
+            res = scanf("%d", &inReleaseYear);
+            clearBuffer(res);
+
+            if (res == 1 && (inReleaseYear < 1900 || inReleaseYear > currentYear)) {
+                printf("Invalid input! Should be between 1900 and %d\n", currentYear);
+            }
+        } while (res != 1 || inReleaseYear < 1900 || inReleaseYear > currentYear);
+
+        t->releaseYear = inReleaseYear;
     }
 
-    //handle genre
+    // handle genre
     {
         printf("Enter genre: ");
         fgets(t->genre, TITLE_GENRE_LEN, stdin);
-        //! remove trailling new char
+        //! remove trailing new char
         t->genre[strcspn(t->genre, "\n")] = 0;
     }
 
@@ -120,9 +122,16 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
 
     // handle duration (if movie - minutes, else if series - episodes)
     {
-        printf("Enter duration (number): ");
-        scanf("%d", &t->duration);
-        clearInpBuffer();
+        do {
+            printf("Enter duration (number): ");
+
+            res = scanf("%d", &t->duration);
+            clearBuffer(res);
+
+            if (res == 1 && t->duration <= 0) {
+                printf("Duration must be greater than zero!\n");
+            }
+        } while (res != 1 || t->duration <= 0);
     }
 
     // write to titles.txt
@@ -132,12 +141,15 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
             t->type == typeMovie ? "movie" : "series",
             t->releaseYear,
             t->genre,
-            t->director, t->duration);
+            t->director,
+            t->duration);
 
     // add to array
     titles[*titlesCount] = *t;
 
     (*titlesCount)++;
+
     fclose(fptr);
+
     return true;
 }

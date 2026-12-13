@@ -59,28 +59,26 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
         return false;
     }
 
-   int maxId=0;
+    int maxId = 0;
     printf("Enter user email (prohibited character: '|'): ");
     fgets(user->email, USER_EMAIL_LEN, stdin);
     user->email[strcspn(user->email, "\n")] = 0;
-//DOESNT WORK!
+    //DOESN'T WORK!
     // verify email is unique
-bool emailExists=false;
+    bool emailExists = false;
     do {
-        emailExists=false;
+        emailExists = false;
         for (int i = 0; i < *userCount; ++i) {
-            if (users[i].id>=maxId) maxId=users[i].id+1;
+            if (users[i].id >= maxId) maxId = users[i].id + 1;
 
             if (strcmp(user->email, users[i].email) == 0) {
                 fprintf(stderr, "ERROR: The email for the new user exists! Try another one: ");
-                emailExists=true;
+                emailExists = true;
                 fgets(user->email, USER_EMAIL_LEN, stdin);
                 user->email[strcspn(user->email, "\n")] = 0;
             }
         }
-
-    }while (emailExists);
-
+    } while (emailExists);
 
 
     printf("Enter user name (prohibited character: '|'): ");
