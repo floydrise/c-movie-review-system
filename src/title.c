@@ -56,7 +56,7 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
     }
 
     // handle ID
-    t->id = (*titlesCount > 0) ? titles[*titlesCount - 1].id + 1 : 0;
+    t->id = titles[*titlesCount - 1].id + 1;
 
     // handle title name
     {
@@ -152,4 +152,49 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
     fclose(fptr);
 
     return true;
+}
+
+void getAllTitles(title_t titles[100], int *titlesCount) {
+    FILE *fptr = fopen("../db/titles.txt", "r");
+
+    if (fptr == nullptr) {
+        fprintf(stderr, "Could not open titles.txt");
+        return;
+    };
+
+    *titlesCount = 0;
+    char buffer[8];
+
+    while (*titlesCount < TITLES_MAX_SIZE) {
+        title_t *currentTitle = &titles[*titlesCount];
+        const int result = fscanf(
+            fptr,
+            "%d|%99[^|\n]|%7[^|\n]|%d|%49[^|\n]|%99[^|\n]|%d",
+            &currentTitle->id,
+            currentTitle->name,
+            buffer,
+            &currentTitle->releaseYear,
+            currentTitle->genre,
+            currentTitle->director,
+            &currentTitle->duration
+        );
+
+        currentTitle->type = strcmp(buffer, "movie") == 0 ? typeMovie : typeSeries;
+
+        if (result == EOF) {
+            break;
+        }
+
+        if (result != 7) {
+            fprintf(
+                stderr, "ERROR: Warning for user index %d in user.c from users.txt\nCould not read complete file input",
+                *titlesCount);
+            fclose(fptr);
+            return;
+        }
+
+        (*titlesCount)++;
+    }
+
+    fclose(fptr);
 }

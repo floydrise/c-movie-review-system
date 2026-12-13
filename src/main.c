@@ -29,5 +29,15 @@ int main() {
     title_t t = {0};
     title_t titles[TITLES_MAX_SIZE];
     int titlesCount = 0;
+
+    getAllTitles(titles, &titlesCount);
+    for (int i = 0; i < titlesCount; ++i) {
+        printTitle(&titles[i]);
+    }
+
     insertTitle(&t, titles, &titlesCount);
+
+    for (int i = 0; i < titlesCount; ++i) {
+        printTitle(&titles[i]);
+    }
 }
