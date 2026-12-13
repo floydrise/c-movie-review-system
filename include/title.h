@@ -77,4 +77,6 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount);
 
 void getAllTitles(title_t titles[TITLES_MAX_SIZE], int *titlesCount);
 
+void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCount);
+
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

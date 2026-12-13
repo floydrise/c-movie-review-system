@@ -31,12 +31,15 @@ int main() {
     int titlesCount = 0;
 
     getAllTitles(titles, &titlesCount);
+    printf("!!! ON LOAD !!!\n");
     for (int i = 0; i < titlesCount; ++i) {
         printTitle(&titles[i]);
     }
 
-    insertTitle(&t, titles, &titlesCount);
+    // insertTitle(&t, titles, &titlesCount);
 
+    deleteTitle(titles, 1, &titlesCount);
+    printf("\n !!! AFTER DELETING !!! \n");
     for (int i = 0; i < titlesCount; ++i) {
         printTitle(&titles[i]);
     }

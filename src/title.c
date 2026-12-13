@@ -198,3 +198,50 @@ void getAllTitles(title_t titles[100], int *titlesCount) {
 
     fclose(fptr);
 }
+
+void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCount) {
+    // find the index of the title we want to delete
+    int index = -1;
+    for (int i = 0; i < *titlesCount; ++i) {
+        if (titles[i].id == titleId) {
+            index = i;
+            break;
+        }
+    }
+
+    // return early if we can't find the id
+    if (index == -1) {
+        printf("Something went wrong with finding the titleId index");
+        return;
+    }
+
+    // truncate titles array by coppying everything one step back
+    for (int i = index; i < *titlesCount - 1; ++i) {
+        titles[i] = titles[i + 1];
+    }
+
+    // decrease count
+    (*titlesCount)--;
+
+    // open file, if not return early and write to stderr
+    FILE *fptr = fopen("../db/titles.txt", "w");
+    if (fptr == nullptr) {
+        fprintf(stderr, "Could not open titles.txt\n");
+        return;
+    }
+
+    // overwrite the information
+    for (int i = 0; i < *titlesCount; ++i) {
+        title_t *currentTitle = &titles[i];
+        fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d\n",
+                currentTitle->id,
+                currentTitle->name,
+                currentTitle->type == typeMovie ? "movie" : "series",
+                currentTitle->releaseYear,
+                currentTitle->genre,
+                currentTitle->director,
+                currentTitle->duration);
+    }
+
+    fclose(fptr);
+}
