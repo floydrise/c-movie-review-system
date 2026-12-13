@@ -76,7 +76,7 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
             printf("Choice: ");
 
             res = scanf("%d", &mode);
-            clearBuffer(res);
+            clearBufferIntegers(res);
         } while (res != 1 || mode < 1 || mode > 2);
 
         t->type = mode == 1 ? typeMovie : typeSeries;
@@ -95,7 +95,7 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
             printf("Enter release year (1900 - %d): ", currentYear);
 
             res = scanf("%d", &inReleaseYear);
-            clearBuffer(res);
+            clearBufferIntegers(res);
 
             if (res == 1 && (inReleaseYear < 1900 || inReleaseYear > currentYear)) {
                 printf("Invalid input! Should be between 1900 and %d\n", currentYear);
@@ -126,7 +126,7 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
             printf("Enter duration (number): ");
 
             res = scanf("%d", &t->duration);
-            clearBuffer(res);
+            clearBufferIntegers(res);
 
             if (res == 1 && t->duration <= 0) {
                 printf("Duration must be greater than zero!\n");

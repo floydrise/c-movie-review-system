@@ -13,8 +13,8 @@ void createUser(user_t *user, const int id, const char *username, const char *em
     user->email[USER_EMAIL_LEN - 1] = '\0';
 }
 
-void printAllUsers(user_t users[USERS_MAX_SIZE], int userCount) {
-    for (int i = 0; i < userCount; i++) {
+void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount) {
+    for (int i = 0; i < *userCount; i++) {
         user_t user = users[i];
         printf("\n*** USER ***\n");
         printf("ID: %d\n", user.id);
@@ -24,23 +24,37 @@ void printAllUsers(user_t users[USERS_MAX_SIZE], int userCount) {
     }
 }
 
-void deleteUser(user_t users[USERS_MAX_SIZE], char *email, int *userCount) {
-    int deleteIndex = -1;
-    for (int i = 0; i < *userCount; i++) {
-        if (strcmp(users[i].email, email) == 0) {
-            deleteIndex = i;
-        }
-    }
+void deleteUser(user_t users[USERS_MAX_SIZE], int userId, int *userCount) {
 
-    if (deleteIndex != -1) {
-        int index = 0;
-        for (int i = deleteIndex; i < *userCount - 1; i++) {
-            strcpy(users[deleteIndex + index].name, users[deleteIndex + index + 1].name);
-            strcpy(users[deleteIndex + index].email, users[deleteIndex + index + 1].email);
-            users[deleteIndex + index].id = users[deleteIndex + index + 1].id;
-            index++;
+        // find the index of the user we want to delete
+        int index = -1;
+        for (int i = 0; i < *userCount; ++i) {
+            if (users[i].id == userId) {
+                index = i;
+                break;
+            }
         }
+
+        // return early if we can't find the id
+        if (index == -1) {
+            printf("Something went wrong with finding the userId index");
+            return;
+        }
+
+        // truncate titles array by coppying everything one step back
+        for (int i = index; i < *userCount - 1; ++i) {
+            users[i] = users[i + 1];
+        }
+
+        // decrease count
         (*userCount)--;
+
+        // open file, if not return early and write to stderr
+        FILE *fptr = fopen("../db/titles.txt", "w");
+        if (fptr == nullptr) {
+            fprintf(stderr, "Could not open titles.txt\n");
+            return;
+        }
 
         FILE *fp = fopen("../db/users.txt", "w");
 
@@ -49,7 +63,7 @@ void deleteUser(user_t users[USERS_MAX_SIZE], char *email, int *userCount) {
         }
         fclose(fp);
     }
-}
+
 
 bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     FILE *fp = fopen("../db/users.txt", "a");
@@ -63,7 +77,7 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     printf("Enter user email (prohibited character: '|'): ");
     fgets(user->email, USER_EMAIL_LEN, stdin);
     user->email[strcspn(user->email, "\n")] = 0;
-    //DOESN'T WORK!
+
     // verify email is unique
     bool emailExists = false;
     do {

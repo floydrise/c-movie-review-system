@@ -41,10 +41,12 @@ void createUser(user_t *user, int id, const char *username, const char *email);
  * Displays the user's ID, name and email address in a formatted
  * output.
  *
+ * @param users
+ * @param userCount
  * @param user Pointer to the user structure containing the data to print.
- * @param userCount Int variable keeping track of the current user count in the DB
+ *
  */
-void printAllUsers(user_t users[USERS_MAX_SIZE], int userCount);
+void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount);
 
 /**
  * @brief Insert a new user into the DB (users.txt).
@@ -86,9 +88,10 @@ bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount);
  * Decreases userCount and rewrites users.txt with the remaining users.
  *
  * @param users Array of user structures containing the loaded users.
+ * @param userId
  * @param email Email address of the user to delete.
  * @param userCount Pointer to the variable tracking the number of users.
  */
 
-void deleteUser( user_t users[USERS_MAX_SIZE], char *email, int *userCount);
+void deleteUser( user_t users[USERS_MAX_SIZE], int userId, int *userCount);
 #endif //RATING_PLATFORM_PROJECT_USER_H

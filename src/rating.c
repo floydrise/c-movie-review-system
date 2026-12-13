@@ -1,4 +1,5 @@
 #include "../include/rating.h"
+
 #include <stdio.h>
 #include <string.h>
 
@@ -17,3 +18,4 @@ void printRating(rating_t *rating) {
     printf("Score: %d\n", rating->score);
     printf("Comment: %s\n", rating->comment);
 }
+
