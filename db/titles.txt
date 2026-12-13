@@ -1,1 +1,5 @@
-0|movie|movie|2000|1|1|00|movie|movie|2000|horror|idk|1
+0|Batman Begins|movie|2005|superhero|Christopher Nolan|120
+1|The Shawshank Redemption|movie|1994|Drama|Frank Darabont|142
+2|Breaking Bad|series|2008|Crime|Vince Gilligan|47
+3|Interstellar|movie|2014|Sci-Fi|Christopher Nolan|169
+4|The Dark Knight|movie|2008|Action|Christopher Nolan|152

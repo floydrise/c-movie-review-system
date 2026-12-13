@@ -12,3 +12,9 @@ void clearBuffer(int result) {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
 }
+
+void clearInpBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}

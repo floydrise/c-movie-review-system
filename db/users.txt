@@ -1,4 +1,4 @@
-0|stanimira|a@a.bg
-3|buko|c@c.bg
-4|stani|d@d.bg
-5|qwert|ab@ab.bg
+0|Stefan Petrov|floydrise@gmail.com
+1|Stanimira Kostova|st.kostova@gmail.com
+2|Bucky|bucky@gmail.com
+3|Nina Petrova|ninon_72@gmail.com
