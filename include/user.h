@@ -55,9 +55,10 @@ void printUser(const user_t *user);
  * @param user Pointer to the new user.
  * @param users Array holding all the user values from the DB
  * @param userCount Int variable keeping track of the current user count in the DB
+ * @param nextUserId Int variable keeping track of the next available user ID
  * @return a boolean value
  */
-bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount);
+bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int *nextUserId);
 
 /**
  * @brief Load user records from the database file into memory.

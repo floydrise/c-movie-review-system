@@ -20,7 +20,7 @@ void printUser(const user_t *user) {
     printf("Email: %s\n", user->email);
 }
 
-bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
+bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int *nextUserId) {
     FILE *fp = fopen("../db/users.txt", "a");
     if (fp == NULL) {
         //! use fprintf() to print to the error stream
@@ -28,7 +28,7 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
         return false;
     }
 
-    user->id = (*userCount > 0) ? users[*userCount - 1].id + 1 : 0;
+    user->id = *nextUserId > 0 ? *nextUserId : 0;
 
     printf("Enter user name (prohibited character: '|'): ");
     //! use fgets() to prevent buffer overflow
@@ -53,7 +53,7 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
 
     users[*userCount] = *user;
     (*userCount)++;
-
+    (*nextUserId)++;
     fclose(fp);
     return true;
 }
