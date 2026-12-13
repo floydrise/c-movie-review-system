@@ -75,4 +75,6 @@ void printTitle(const title_t *t);
  */
 bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount);
 
+void getAllTitles(title_t titles[TITLES_MAX_SIZE], int *titlesCount);
+
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
