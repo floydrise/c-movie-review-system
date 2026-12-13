@@ -36,14 +36,15 @@ typedef struct user {
 void createUser(user_t *user, int id, const char *username, const char *email);
 
 /**
- * @brief Print a user's information to the standard output.
+ * @brief Print a All users information to the standard output.
  *
  * Displays the user's ID, name and email address in a formatted
  * output.
  *
  * @param user Pointer to the user structure containing the data to print.
+ * @param userCount Int variable keeping track of the current user count in the DB
  */
-void printUser(const user_t *user);
+void printAllUsers(user_t users[USERS_MAX_SIZE], int userCount);
 
 /**
  * @brief Insert a new user into the DB (users.txt).
@@ -77,4 +78,18 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int 
  */
 bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount);
 
+
+/**
+ * @brief Delete a user from the database and memory.
+ *
+ * Searches for a user by their email address and removes them from the
+ * users array by shifting the following records one position to the left.
+ * Decreases userCount and rewrites users.txt with the remaining users.
+ *
+ * @param users Array of user structures containing the loaded users.
+ * @param email Email address of the user to delete.
+ * @param userCount Pointer to the variable tracking the number of users.
+ */
+
+void deleteUser( user_t users[USERS_MAX_SIZE], char *email, int *userCount);
 #endif //RATING_PLATFORM_PROJECT_USER_H

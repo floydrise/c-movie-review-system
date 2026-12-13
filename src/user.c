@@ -13,14 +13,45 @@ void createUser(user_t *user, const int id, const char *username, const char *em
     user->email[USER_EMAIL_LEN - 1] = '\0';
 }
 
-void printUser(const user_t *user) {
-    printf("\n*** USER ***\n");
-    printf("ID: %d\n", user->id);
-    printf("Name: %s\n", user->name);
-    printf("Email: %s\n", user->email);
+void printAllUsers(user_t users[USERS_MAX_SIZE], int userCount) {
+    for (int i = 0; i < userCount; i++) {
+        user_t user = users[i];
+        printf("\n*** USER ***\n");
+        printf("ID: %d\n", user.id);
+        printf("Name: %s\n", user.name);
+        printf("Email: %s\n", user.email);
+        printf("--------------------");
+    }
 }
 
-bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int *nextUserId) {
+void deleteUser(user_t users[USERS_MAX_SIZE], char *email, int *userCount) {
+    int deleteIndex = -1;
+    for (int i = 0; i < *userCount; i++) {
+        if (strcmp(users[i].email, email) == 0) {
+            deleteIndex = i;
+        }
+    }
+
+    if (deleteIndex != -1) {
+        int index = 0;
+        for (int i = deleteIndex; i < *userCount - 1; i++) {
+            strcpy(users[deleteIndex + index].name, users[deleteIndex + index + 1].name);
+            strcpy(users[deleteIndex + index].email, users[deleteIndex + index + 1].email);
+            users[deleteIndex + index].id = users[deleteIndex + index + 1].id;
+            index++;
+        }
+        (*userCount)--;
+
+        FILE *fp = fopen("../db/users.txt", "w");
+
+        for (int i = 0; i < *userCount; i++) {
+            fprintf(fp, "%d|%s|%s\n", users[i].id, users[i].name, users[i].email);
+        }
+        fclose(fp);
+    }
+}
+
+bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     FILE *fp = fopen("../db/users.txt", "a");
     if (fp == NULL) {
         //! use fprintf() to print to the error stream
@@ -28,7 +59,29 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int 
         return false;
     }
 
-    user->id = *nextUserId > 0 ? *nextUserId : 0;
+   int maxId=0;
+    printf("Enter user email (prohibited character: '|'): ");
+    fgets(user->email, USER_EMAIL_LEN, stdin);
+    user->email[strcspn(user->email, "\n")] = 0;
+//DOESNT WORK!
+    // verify email is unique
+bool emailExists=false;
+    do {
+        emailExists=false;
+        for (int i = 0; i < *userCount; ++i) {
+            if (users[i].id>=maxId) maxId=users[i].id+1;
+
+            if (strcmp(user->email, users[i].email) == 0) {
+                fprintf(stderr, "ERROR: The email for the new user exists! Try another one: ");
+                emailExists=true;
+                fgets(user->email, USER_EMAIL_LEN, stdin);
+                user->email[strcspn(user->email, "\n")] = 0;
+            }
+        }
+
+    }while (emailExists);
+
+
 
     printf("Enter user name (prohibited character: '|'): ");
     //! use fgets() to prevent buffer overflow
@@ -36,24 +89,13 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount, int 
     //! remove trailing new line
     user->name[strcspn(user->name, "\n")] = 0;
 
-    printf("Enter user email (prohibited character: '|'): ");
-    fgets(user->email, USER_EMAIL_LEN, stdin);
-    user->email[strcspn(user->email, "\n")] = 0;
 
-    // verify email is unique
-    for (int i = 0; i < *userCount; ++i) {
-        if (strcmp(user->email, users[i].email) == 0) {
-            fprintf(stderr, "ERROR: The email for the new user exists!");
-            fclose(fp);
-            return false;
-        };
-    }
-
+    user->id = maxId;
     fprintf(fp, "%d|%s|%s\n", user->id, user->name, user->email);
 
     users[*userCount] = *user;
     (*userCount)++;
-    (*nextUserId)++;
+
     fclose(fp);
     return true;
 }

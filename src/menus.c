@@ -1,18 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 #include "../include/menus.h"
+#include "../include/utils.h"
 #include "../include/title.h"
 #include <stdlib.h>
 
-void clearBuffer(int result) {
-    if (result != 1) {
-        printf("Invalid input. Please enter a number.\n");
-    }
-
-    // Clear the invalid characters from the input buffer until newline
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF);
-}
 
 void displayMainMenu() {
     int mode = 0;
@@ -89,8 +81,27 @@ void displayStatisticsMenu() {
 }
 
 void displayAdministrationMenu() {
-    // TODO: ask for password
+
     int mode=0;
+    char input[50];
+    char correctPassword[5]="aaaa";
+    do {
+           printf("Enter password:");
+     scanf("%4s",input);
+
+        // Clear the invalid characters from the input buffer until newline
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+
+        if (strcmp(input,correctPassword)==0) {
+            printf("Access granted!");
+        }else {
+            printf("Wrong password!\n");
+        }
+    }while (strcmp(input,correctPassword)!=0);
+
+
+
     do {
         printf("\n*** Administration ***\n");
     printf("1. Insert title\n");

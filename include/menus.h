@@ -5,7 +5,7 @@
 #ifndef RATINGPLATFORMPROJECT_MENUS_H
 #define RATINGPLATFORMPROJECT_MENUS_H
 
-void clearBuffer(int result) ;
+
 void displayMainMenu();
 void displayTitlesMenu() ;
 void displayRatingsMenu();

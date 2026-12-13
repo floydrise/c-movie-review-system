@@ -12,5 +12,9 @@ add_executable(ratingPlatformProject src/main.c
         include/rating.h
         src/utils.c
         include/utils.h
+        src/utils.c
+        src/utils.c
         include/menus.h
-        src/menus.c)
+        src/menus.c
+        src/utils.c
+)
