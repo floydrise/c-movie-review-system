@@ -60,7 +60,7 @@ int main() {
         printTitle(&titlesData.titles[i]);
     }*/
 
-    title_t t = {0};
+    /*title_t t = {0};
     titlesData_t titlesData = {0};
 
     userData usersData = {0};
@@ -71,5 +71,8 @@ int main() {
     getAllTitles(&titlesData);
     int titleId;
     askForTitle(&titleId, &titlesData);
-    printf("%d", titleId);
+    printf("%d", titleId);*/
+    int score = 0;
+    askForScore(&score);
+    printf("Score: %d", score);
 }

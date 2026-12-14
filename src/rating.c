@@ -48,5 +48,20 @@ void askForTitle(int *titleId, titlesData_t *titlesData) {
     }
 }
 
+void askForScore(int *score) {
+    while (*score < 1 || *score > 5) {
+        printf("Insert score (1 - 5): ");
+        int res = scanf("%d", score);
+        if (!clearBufferIntegers(res)) {
+            continue;
+        }
+        if (*score < 1 || *score > 5) printf("Score should be between 1 and 5. Try again\n");
+    }
+}
+
 void rateTitleMenu(user_t *user, titlesData_t *titlesData) {
+    int titleId;
+    int score;
+    askForTitle(&titleId, titlesData);
+    askForScore(&score);
 }

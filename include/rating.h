@@ -20,4 +20,6 @@ void rateTitleMenu(user_t *user, titlesData_t *titlesData);
 
 void askForTitle(int *titleId, titlesData_t *titlesData);
 
+void askForScore(int *score);
+
 #endif //RATING_PLATFORM_PROJECT_RATING_H
