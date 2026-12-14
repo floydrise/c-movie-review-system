@@ -1,2 +1,1 @@
-112|movie|movie|2000|horror|director|20
-32766|a|movie|2000|a|a|20
+0|Batman Begins|movie|2005|superhero|Christopher Nolan|120

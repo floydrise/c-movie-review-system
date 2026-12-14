@@ -2,8 +2,10 @@
 #define RATINGPLATFORMPROJECT_UTILS_H
 
 // https://stackoverflow.com/questions/7898215/how-can-i-clear-an-input-buffer-in-c
-void clearBufferIntegers(int result);
+bool clearBufferIntegers(int result);
 
 void clearBuffer();
+
+int compareInts(const void *a, const void *b);
 
 #endif //RATINGPLATFORMPROJECT_UTILS_H
