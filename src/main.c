@@ -10,54 +10,52 @@
 
 int main() {
     user_t u = {0};
-    user_t users[USERS_MAX_SIZE];
-    int userCount = 0;
-    getAllUsers(users,&userCount);
+    userData usersData = {0};
+    getAllUsers(&usersData);
+    printAllUsers(&usersData);
 
-    title_t t = {0};
-    title_t titles[TITLES_MAX_SIZE];
-    int titlesCount = 0;
-    getAllTitles(titles,&titlesCount);
-printf("%s",users[0].email);
+    titlesData_t titlesData = {0};
+    getAllTitles(&titlesData);
+    for (int i = 0; i < titlesData.titlesCount; ++i) {
+        printTitle(&titlesData.titles[i]);
+    }
 
-displayRatingsMenu(users, &userCount);
+    /*title_t t = {0};
 
-   // user_t users[USERS_MAX_SIZE];
-   //  int userCount = 0;
-   //  if (getAllUsers(users, &userCount)) {
-   //      printAllUsers(users, userCount);
-   //  }
-   //  deleteUser(users, 2, &userCount);
-   //  printf("DELETED\n");
-   //  printAllUsers(users, userCount);
-   //
-   //  user_t u = {0};
-   //
-   //  insertUser(&u, users, &userCount);
-   //
-   //  printf("New\n");
-   //
-   //  printAllUsers(users, userCount);
-   //
-   //  title_t t = {0};
-   //  title_t titles[TITLES_MAX_SIZE];
-   //  int titlesCount = 0;
-   //
-   //  getAllTitles(titles, &titlesCount);
-   //  printf("!!! ON LOAD !!!\n");
-   //  for (int i = 0; i < titlesCount; ++i) {
-   //      printTitle(&titles[i]);
-   //  }
-   //
-   //  // insertTitle(&t, titles, &titlesCount);
-   //
-   //  deleteTitleById(titles, 1, &titlesCount);
-   //  printf("\n !!! AFTER DELETING !!! \n");
-   //  for (int i = 0; i < titlesCount; ++i) {
-   //      printTitle(&titles[i]);
-   //  }
+    printf("%s", users.users[0].email);
 
+    displayRatingsMenu(&users);*/
 
+    // userData users = {0};
+    //  if (getAllUsers(&users)) {
+    //      printAllUsers(&users);
+    //  }
+    //  deleteUser(&users, 2);
+    //  printf("DELETED\n");
+    //  printAllUsers(&users);
+    //
+    //  user_t u = {0};
+    //
+    //  insertUser(&u, &users);
+    //
+    //  printf("New\n");
+    //
+    //  printAllUsers(&users);
+    //
+    //  title_t t = {0};
+    //  titlesData_t titlesData = {0};
+    //
+    //  getAllTitles(&titlesData);
+    //  printf("!!! ON LOAD !!!\n");
+    //  for (int i = 0; i < titlesData.titlesCount; ++i) {
+    //      printTitle(&titlesData.titles[i]);
+    //  }
+    //
+    // insertTitle(&t, &titlesData);
 
-
+    // deleteTitleById(&titlesData, 1);
+    // printf("\n !!! AFTER DELETING !!! \n");
+    // for (int i = 0; i < titlesData.titlesCount; ++i) {
+    //     printTitle(&titlesData.titles[i]);
+    // }
 }

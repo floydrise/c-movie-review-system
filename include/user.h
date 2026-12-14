@@ -20,6 +20,11 @@ typedef struct user {
     char email[USER_EMAIL_LEN];
 } user_t;
 
+typedef struct userData {
+    user_t users[USERS_MAX_SIZE];
+    int usersCount;
+} userData;
+
 /**
  * @brief Initialise a user structure with the provided values.
  *
@@ -41,12 +46,10 @@ void createUser(user_t *user, int id, const char *username, const char *email);
  * Displays the user's ID, name and email address in a formatted
  * output.
  *
- * @param users
- * @param userCount
- * @param user Pointer to the user structure containing the data to print.
+ * @param usersData Pointer to the user data to print.
  *
  */
-void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount);
+void printAllUsers(const userData *usersData);
 
 /**
  * @brief Insert a new user into the DB (users.txt).
@@ -56,28 +59,26 @@ void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount);
  * array and the counter keeping track of the users.
  *
  * @param user Pointer to the new user.
- * @param users Array holding all the user values from the DB
- * @param userCount Int variable keeping track of the current user count in the DB
+ * @param usersData User records and their current count.
  * @return a boolean value
  */
-bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount);
+bool insertUser(user_t *user, userData *usersData);
 
 /**
  * @brief Load user records from the database file into memory.
  *
  * Opens users.txt, reads user records and populates the provided
- * users array. Updates userCount to reflect the number of successfully
+ * user data. Updates usersCount to reflect the number of successfully
  * loaded records.
  *
  * Stops reading when the end of the file is reached or USERS_MAX_SIZE
  * records have been loaded. Returns false if the file cannot be opened
  * or a record cannot be parsed correctly.
  *
- * @param users Array of user structures to populate with database records.
- * @param userCount Pointer to the variable tracking the number of loaded users.
+ * @param usersData User data to populate with database records.
  * @return true if the records were loaded successfully, false otherwise.
  */
-bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount);
+bool getAllUsers(userData *usersData);
 
 
 /**
@@ -85,13 +86,12 @@ bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount);
  *
  * Searches for a user by their email address and removes them from the
  * users array by shifting the following records one position to the left.
- * Decreases userCount and rewrites users.txt with the remaining users.
+ * Decreases usersCount and rewrites users.txt with the remaining users.
  *
- * @param users Array of user structures containing the loaded users.
- * @param userId
+ * @param usersData User data containing the loaded users.
+ * @param userId ID of the user to delete.
  * @param email Email address of the user to delete.
- * @param userCount Pointer to the variable tracking the number of users.
  */
 
-void deleteUser( user_t users[USERS_MAX_SIZE], int userId, int *userCount);
+void deleteUser(userData *usersData, int userId);
 #endif //RATING_PLATFORM_PROJECT_USER_H

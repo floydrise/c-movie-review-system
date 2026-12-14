@@ -13,9 +13,9 @@ void createUser(user_t *user, const int id, const char *username, const char *em
     user->email[USER_EMAIL_LEN - 1] = '\0';
 }
 
-void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount) {
-    for (int i = 0; i < *userCount; i++) {
-        user_t user = users[i];
+void printAllUsers(const userData *usersData) {
+    for (int i = 0; i < usersData->usersCount; i++) {
+        user_t user = usersData->users[i];
         printf("\n*** USER ***\n");
         printf("ID: %d\n", user.id);
         printf("Name: %s\n", user.name);
@@ -24,12 +24,12 @@ void printAllUsers(user_t users[USERS_MAX_SIZE], const int *userCount) {
     }
 }
 
-void deleteUser(user_t users[USERS_MAX_SIZE], int userId, int *userCount) {
+void deleteUser(userData *usersData, int userId) {
 
         // find the index of the user we want to delete
         int index = -1;
-        for (int i = 0; i < *userCount; ++i) {
-            if (users[i].id == userId) {
+        for (int i = 0; i < usersData->usersCount; ++i) {
+            if (usersData->users[i].id == userId) {
                 index = i;
                 break;
             }
@@ -42,12 +42,12 @@ void deleteUser(user_t users[USERS_MAX_SIZE], int userId, int *userCount) {
         }
 
         // truncate titles array by coppying everything one step back
-        for (int i = index; i < *userCount - 1; ++i) {
-            users[i] = users[i + 1];
+        for (int i = index; i < usersData->usersCount - 1; ++i) {
+            usersData->users[i] = usersData->users[i + 1];
         }
 
         // decrease count
-        (*userCount)--;
+        usersData->usersCount--;
 
         // open file, if not return early and write to stderr
         FILE *fptr = fopen("../db/titles.txt", "w");
@@ -58,14 +58,15 @@ void deleteUser(user_t users[USERS_MAX_SIZE], int userId, int *userCount) {
 
         FILE *fp = fopen("../db/users.txt", "w");
 
-        for (int i = 0; i < *userCount; i++) {
-            fprintf(fp, "%d|%s|%s\n", users[i].id, users[i].name, users[i].email);
+        for (int i = 0; i < usersData->usersCount; i++) {
+            fprintf(fp, "%d|%s|%s\n", usersData->users[i].id, usersData->users[i].name,
+                    usersData->users[i].email);
         }
         fclose(fp);
     }
 
 
-bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
+bool insertUser(user_t *user, userData *usersData) {
     FILE *fp = fopen("../db/users.txt", "a");
     if (fp == NULL) {
         //! use fprintf() to print to the error stream
@@ -82,10 +83,10 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     bool emailExists = false;
     do {
         emailExists = false;
-        for (int i = 0; i < *userCount; ++i) {
-            if (users[i].id >= maxId) maxId = users[i].id + 1;
+        for (int i = 0; i < usersData->usersCount; ++i) {
+            if (usersData->users[i].id >= maxId) maxId = usersData->users[i].id + 1;
 
-            if (strcmp(user->email, users[i].email) == 0) {
+            if (strcmp(user->email, usersData->users[i].email) == 0) {
                 fprintf(stderr, "ERROR: The email for the new user exists! Try another one: ");
                 emailExists = true;
                 fgets(user->email, USER_EMAIL_LEN, stdin);
@@ -105,14 +106,14 @@ bool insertUser(user_t *user, user_t users[USERS_MAX_SIZE], int *userCount) {
     user->id = maxId;
     fprintf(fp, "%d|%s|%s\n", user->id, user->name, user->email);
 
-    users[*userCount] = *user;
-    (*userCount)++;
+    usersData->users[usersData->usersCount] = *user;
+    usersData->usersCount++;
 
     fclose(fp);
     return true;
 }
 
-bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount) {
+bool getAllUsers(userData *usersData) {
     FILE *fptr = fopen("../db/users.txt", "r");
     if (fptr == NULL) {
         fprintf(stderr, "ERROR: Could not open users.txt!");
@@ -120,11 +121,12 @@ bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount) {
         return false;
     }
 
-    *userCount = 0;
+    usersData->usersCount = 0;
 
-    while (*userCount < USERS_MAX_SIZE) {
-        const int result = fscanf(fptr, "%d|%99[^|\n]|%99[^|\n]", &users[*userCount].id, users[*userCount].name,
-                                  users[*userCount].email);
+    while (usersData->usersCount < USERS_MAX_SIZE) {
+        const int result = fscanf(fptr, "%d|%99[^|\n]|%99[^|\n]", &usersData->users[usersData->usersCount].id,
+                                  usersData->users[usersData->usersCount].name,
+                                  usersData->users[usersData->usersCount].email);
 
         if (result == EOF) {
             printf("All good! Reached end of file.\n");
@@ -132,12 +134,12 @@ bool getAllUsers(user_t users[USERS_MAX_SIZE], int *userCount) {
         }
 
         if (result != 3) {
-            fprintf(stderr, "ERROR: Warning for user index %d in user.c from users.txt\n", *userCount);
+            fprintf(stderr, "ERROR: Warning for user index %d in user.c from users.txt\n", usersData->usersCount);
             fclose(fptr);
             return false;
         }
 
-        (*userCount)++;
+        usersData->usersCount++;
     }
 
     fclose(fptr);

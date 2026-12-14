@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
-
 #include "../include/utils.h"
 
 void createTitle(title_t *t, const int id, const char *name, const titleType type, const int releaseYear,
@@ -42,7 +41,7 @@ void printTitle(const title_t *t) {
 }
 
 
-bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
+bool insertTitle(title_t *t, titlesData_t *titlesData) {
     int res;
     int mode = 0;
 
@@ -56,7 +55,7 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
     }
 
     // handle ID
-    t->id = titles[*titlesCount - 1].id + 1;
+    t->id = titlesData->titles[titlesData->titlesCount - 1].id + 1;
 
     // handle title name
     {
@@ -85,7 +84,9 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
     // handle release year
     {
         // get current year
-        time_t now = time(NULL);
+        // more info on: https://www.w3schools.com/c/c_date_time.php
+        // example 2 used
+        const time_t now = time(nullptr);
         const struct tm *localNow = localtime(&now);
 
         int inReleaseYear = 0;
@@ -145,16 +146,16 @@ bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount) 
             t->duration);
 
     // add to array
-    titles[*titlesCount] = *t;
+    titlesData->titles[titlesData->titlesCount] = *t;
 
-    (*titlesCount)++;
+    titlesData->titlesCount++;
 
     fclose(fptr);
 
     return true;
 }
 
-void getAllTitles(title_t titles[100], int *titlesCount) {
+void getAllTitles(titlesData_t *titlesData) {
     FILE *fptr = fopen("../db/titles.txt", "r");
 
     if (fptr == nullptr) {
@@ -162,11 +163,11 @@ void getAllTitles(title_t titles[100], int *titlesCount) {
         return;
     };
 
-    *titlesCount = 0;
+    titlesData->titlesCount = 0;
     char buffer[8];
 
-    while (*titlesCount < TITLES_MAX_SIZE) {
-        title_t *currentTitle = &titles[*titlesCount];
+    while (titlesData->titlesCount < TITLES_MAX_SIZE) {
+        title_t *currentTitle = &titlesData->titles[titlesData->titlesCount];
         const int result = fscanf(
             fptr,
             "%d|%99[^|\n]|%7[^|\n]|%d|%49[^|\n]|%99[^|\n]|%d",
@@ -188,22 +189,22 @@ void getAllTitles(title_t titles[100], int *titlesCount) {
         if (result != 7) {
             fprintf(
                 stderr, "ERROR: Warning for user index %d in user.c from users.txt\nCould not read complete file input",
-                *titlesCount);
+                titlesData->titlesCount);
             fclose(fptr);
             return;
         }
 
-        (*titlesCount)++;
+        titlesData->titlesCount++;
     }
 
     fclose(fptr);
 }
 
-void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCount) {
+void deleteTitleById(titlesData_t *titlesData, int titleId) {
     // find the index of the title we want to delete
     int index = -1;
-    for (int i = 0; i < *titlesCount; ++i) {
-        if (titles[i].id == titleId) {
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        if (titlesData->titles[i].id == titleId) {
             index = i;
             break;
         }
@@ -216,12 +217,12 @@ void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCo
     }
 
     // truncate titles array by coppying everything one step back
-    for (int i = index; i < *titlesCount - 1; ++i) {
-        titles[i] = titles[i + 1];
+    for (int i = index; i < titlesData->titlesCount - 1; ++i) {
+        titlesData->titles[i] = titlesData->titles[i + 1];
     }
 
     // decrease count
-    (*titlesCount)--;
+    titlesData->titlesCount--;
 
     // open file, if not return early and write to stderr
     FILE *fptr = fopen("../db/titles.txt", "w");
@@ -231,8 +232,8 @@ void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCo
     }
 
     // overwrite the information
-    for (int i = 0; i < *titlesCount; ++i) {
-        title_t *currentTitle = &titles[i];
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        title_t *currentTitle = &titlesData->titles[i];
         fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d\n",
                 currentTitle->id,
                 currentTitle->name,

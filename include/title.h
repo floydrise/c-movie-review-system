@@ -27,6 +27,11 @@ typedef struct title {
     int duration;
 } title_t;
 
+typedef struct titlesData {
+    title_t titles[TITLES_MAX_SIZE];
+    int titlesCount;
+} titlesData_t;
+
 /**
  * @brief Initialises a title structure with the provided values.
  *
@@ -66,17 +71,15 @@ void printTitle(const title_t *t);
  * and adds the title to the in-memory titles array.
  *
  * @param t Pointer to the title structure to populate.
- * @param titles Array containing the currently loaded titles.
- * @param titlesCount Pointer to the number of titles currently stored
- *                    in the array. Incremented after successful insertion.
+ * @param titlesData Titles and their current count.
  *
  * @return true if the title was successfully written and inserted;
  *         false if the database file could not be opened.
  */
-bool insertTitle(title_t *t, title_t titles[TITLES_MAX_SIZE], int *titlesCount);
+bool insertTitle(title_t *t, titlesData_t *titlesData);
 
-void getAllTitles(title_t titles[TITLES_MAX_SIZE], int *titlesCount);
+void getAllTitles(titlesData_t *titlesData);
 
-void deleteTitleById(title_t titles[TITLES_MAX_SIZE], int titleId, int *titlesCount);
+void deleteTitleById(titlesData_t *titlesData, int titleId);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
