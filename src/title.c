@@ -30,7 +30,6 @@ void createTitle(title_t *t, const int id, const char *name, const titleType typ
 }
 
 void printTitle(const title_t *t) {
-    printf("\n*** TITLE ***\n");
     printf("ID: %d\n", t->id);
     printf("Name: %s\n", t->name);
     printf("Type: %s\n", t->type == typeMovie ? "Movie" : "Series");

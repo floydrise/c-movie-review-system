@@ -9,7 +9,7 @@
 
 
 int main() {
-    user_t u = {0};
+    /*user_t u = {0};
     userData usersData = {0};
     getAllUsers(&usersData);
     printAllUsers(&usersData);
@@ -18,7 +18,7 @@ int main() {
     getAllTitles(&titlesData);
     for (int i = 0; i < titlesData.titlesCount; ++i) {
         printTitle(&titlesData.titles[i]);
-    }
+    }*/
 
     /*title_t t = {0};
 
@@ -26,36 +26,50 @@ int main() {
 
     displayRatingsMenu(&users);*/
 
-    // userData users = {0};
-    //  if (getAllUsers(&users)) {
-    //      printAllUsers(&users);
-    //  }
-    //  deleteUser(&users, 2);
-    //  printf("DELETED\n");
-    //  printAllUsers(&users);
-    //
-    //  user_t u = {0};
-    //
-    //  insertUser(&u, &users);
-    //
-    //  printf("New\n");
-    //
-    //  printAllUsers(&users);
-    //
-    //  title_t t = {0};
-    //  titlesData_t titlesData = {0};
-    //
-    //  getAllTitles(&titlesData);
-    //  printf("!!! ON LOAD !!!\n");
-    //  for (int i = 0; i < titlesData.titlesCount; ++i) {
-    //      printTitle(&titlesData.titles[i]);
-    //  }
-    //
-    // insertTitle(&t, &titlesData);
+    /*userData users = {0};
+     if (getAllUsers(&users)) {
+         printAllUsers(&users);
+     }
+     deleteUser(&users, 2);
+     printf("DELETED\n");
+     printAllUsers(&users);
 
-    // deleteTitleById(&titlesData, 1);
-    // printf("\n !!! AFTER DELETING !!! \n");
-    // for (int i = 0; i < titlesData.titlesCount; ++i) {
-    //     printTitle(&titlesData.titles[i]);
-    // }
+     user_t u = {0};
+
+     insertUser(&u, &users);
+
+     printf("New\n");
+
+     printAllUsers(&users);
+     */
+
+    /*title_t t = {0};
+    titlesData_t titlesData = {0};
+
+    getAllTitles(&titlesData);
+    printf("!!! ON LOAD !!!\n");
+    for (int i = 0; i < titlesData.titlesCount; ++i) {
+        printTitle(&titlesData.titles[i]);
+    }
+
+    insertTitle(&t, &titlesData);
+
+    deleteTitleById(&titlesData, 1);
+    printf("\n !!! AFTER DELETING !!! \n");
+    for (int i = 0; i < titlesData.titlesCount; ++i) {
+        printTitle(&titlesData.titles[i]);
+    }*/
+
+    title_t t = {0};
+    titlesData_t titlesData = {0};
+
+    userData usersData = {0};
+    if (getAllUsers(&usersData)) {
+        printAllUsers(&usersData);
+    }
+
+    getAllTitles(&titlesData);
+    int titleId;
+    askForTitle(&titleId, &titlesData);
+    printf("%d", titleId);
 }

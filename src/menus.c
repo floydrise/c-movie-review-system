@@ -59,10 +59,11 @@ void displayTitlesMenu() {
 }
 
 
-void displayRatingsMenu(const userData *usersData) {
+void displayRatingsMenu( userData *usersData) {
     // TODO: [email identification] the program asks for the user's email address
     int found = false;
     char email[50];
+    user_t *user;
 
     do {
         printf("Enter your email: ");
@@ -72,6 +73,7 @@ void displayRatingsMenu(const userData *usersData) {
         for (int i = 0; i < usersData->usersCount; i++) {
             if (strcmp(email, usersData->users[i].email) == 0) {
                 found = true;
+                user = &usersData->users[i];
                 break;
             }
         }
@@ -82,7 +84,7 @@ void displayRatingsMenu(const userData *usersData) {
     } while (found == false);
 
     printf("Welcome!\n");
-    
+
     int mode = 0;
     do {
         printf("\n*** Ratings ***\n");

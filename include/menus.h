@@ -10,9 +10,13 @@
 #include "user.h"
 
 void displayMainMenu();
-void displayTitlesMenu() ;
-void displayRatingsMenu(const userData *usersData);
-void displayStatisticsMenu() ;
+
+void displayTitlesMenu();
+
+void displayRatingsMenu(userData *usersData);
+
+void displayStatisticsMenu();
+
 void displayAdministrationMenu(user_t *u, userData *usersData, title_t *t, titlesData_t *titlesData);
 
 #endif //RATINGPLATFORMPROJECT_MENUS_H

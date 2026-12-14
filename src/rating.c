@@ -1,7 +1,10 @@
 #include "../include/rating.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+
+#include "../include/utils.h"
 
 void createRating(rating_t *rating, int userId, int titleId, const int score, const char *comment) {
     rating->userId = userId;
@@ -19,3 +22,31 @@ void printRating(rating_t *rating) {
     printf("Comment: %s\n", rating->comment);
 }
 
+void askForTitle(int *titleId, titlesData_t *titlesData) {
+    printf("\n***Here's a list of all the titles ***\n");
+    int ids[titlesData->titlesCount];
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        printTitle(&titlesData->titles[i]);
+        ids[i] = titlesData->titles[i].id;
+        printf("\n");
+    }
+
+    while (true) {
+        printf("Which title do you want to review (write ID number): ");
+        int res = scanf("%d", titleId);
+
+        if (!clearBufferIntegers(res)) continue;
+
+        // affirm id exists https://www.geeksforgeeks.org/c/how-to-use-bsearch-with-array-in-c/
+        const void *foundElement = bsearch(titleId, ids, titlesData->titlesCount, sizeof(int), compareInts);
+
+        if (foundElement != nullptr) {
+            break;
+        }
+
+        printf("This ID does not exist. Try again!\n");
+    }
+}
+
+void rateTitleMenu(user_t *user, titlesData_t *titlesData) {
+}

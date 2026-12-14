@@ -2,6 +2,8 @@
 #define RATING_PLATFORM_PROJECT_RATING_H
 
 #define COMMENT_LEN 100
+#include "user.h"
+#include "title.h"
 
 typedef struct {
     int userId;
@@ -13,5 +15,9 @@ typedef struct {
 void createRating(rating_t *rating, int userId, int titleId, int score, const char *comment);
 
 void printRating(rating_t *rating);
+
+void rateTitleMenu(user_t *user, titlesData_t *titlesData);
+
+void askForTitle(int *titleId, titlesData_t *titlesData);
 
 #endif //RATING_PLATFORM_PROJECT_RATING_H
