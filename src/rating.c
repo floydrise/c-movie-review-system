@@ -65,7 +65,7 @@ void askForComment(char comment[COMMENT_LEN]) {
     comment[strcspn(comment, "\n")] = 0;
 }
 
-bool insertRating(const int userId, const int titleId, const int score, char comment[COMMENT_LEN]) {
+bool insertRating(rating_t *rating, ratingsData_t *ratingsData) {
     FILE *fptr = fopen("../db/ratings.txt", "a");
 
     if (fptr == nullptr) {
@@ -73,18 +73,23 @@ bool insertRating(const int userId, const int titleId, const int score, char com
         return false;
     }
 
-    fprintf(fptr, "%d|%d|%d|%s\n", userId, titleId, score, comment);
+    fprintf(fptr, "%d|%d|%d|%s\n", rating->userId, rating->titleId, rating->score, rating->comment);
+    ratingsData->ratings[ratingsData->ratingsCount] = *rating;
+    (ratingsData->ratingsCount)++;
+
     return true;
 }
 
-void rateTitleMenu(const int userId, titlesData_t *titlesData) {
+void rateTitleMenu(const int userId, titlesData_t *titlesData, ratingsData_t *ratingsData) {
     int titleId;
     int score;
     char comment[COMMENT_LEN];
     askForTitle(&titleId, titlesData);
     askForScore(&score);
     askForComment(comment);
-    if (insertRating(userId, titleId, score, comment)) {
+    rating_t rating;
+    createRating(&rating, userId, titleId, score, comment);
+    if (insertRating(&rating, ratingsData)) {
         printf("Score successfully added!");
     } else {
         fprintf(stderr, "An error occurred in rateTitleMenu()");

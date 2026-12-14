@@ -22,7 +22,7 @@ void createRating(rating_t *rating, int userId, int titleId, int score, const ch
 
 void printRating(rating_t *rating);
 
-void rateTitleMenu(int userId, titlesData_t *titlesData);
+void rateTitleMenu(int userId, titlesData_t *titlesData, ratingsData_t *ratingsData);
 
 void askForTitle(int *titleId, titlesData_t *titlesData);
 
@@ -30,7 +30,7 @@ void askForScore(int *score);
 
 void askForComment(char comment[COMMENT_LEN]);
 
-bool insertRating(int userId, int titleId, int score, char comment[COMMENT_LEN]);
+bool insertRating(rating_t *rating, ratingsData_t *ratingsData);
 
 void getAllRatings(ratingsData_t *ratingsData);
 

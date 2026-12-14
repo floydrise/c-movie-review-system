@@ -77,12 +77,20 @@ int main() {
     printf("Score: %d", score);
     */
 
-    /*titlesData_t titlesData = {0};
+    // ? Test flow for inserting a rating
+    titlesData_t titlesData = {0};
     getAllTitles(&titlesData);
-    rateTitleMenu(0, &titlesData);*/
 
     ratingsData_t ratingsData = {0};
     getAllRatings(&ratingsData);
+    printf("Before inserting!\n");
+    for (int i = 0; i < ratingsData.ratingsCount; ++i) {
+        printRating(&ratingsData.ratings[i]);
+    }
+
+    rateTitleMenu(0, &titlesData, &ratingsData);
+
+    printf("\nAfter inserting!\n");
     for (int i = 0; i < ratingsData.ratingsCount; ++i) {
         printRating(&ratingsData.ratings[i]);
     }
