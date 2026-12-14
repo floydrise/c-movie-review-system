@@ -90,3 +90,42 @@ void rateTitleMenu(const int userId, titlesData_t *titlesData) {
         fprintf(stderr, "An error occurred in rateTitleMenu()");
     }
 }
+
+void getAllRatings(ratingsData_t *ratingsData) {
+    FILE *fptr = fopen("../db/ratings.txt", "r");
+
+    if (fptr == nullptr) {
+        fprintf(stderr, "Could not open ratings.txt!");
+        return;
+    }
+
+    ratingsData->ratingsCount = 0;
+
+    while (ratingsData->ratingsCount < RATINGS_MAX_SIZE) {
+        rating_t *currentRating = &ratingsData->ratings[ratingsData->ratingsCount];
+
+        const int result = fscanf(
+            fptr,
+            "%d|%d|%d|%99[^|\n]",
+            &currentRating->userId,
+            &currentRating->titleId,
+            &currentRating->score,
+            currentRating->comment);
+
+        if (result == EOF) {
+            break;
+        }
+
+        if (result != 4) {
+            fprintf(
+                stderr, "ERROR: Warning for user index %d in user.c from users.txt\nCould not read complete file input",
+                ratingsData->ratingsCount);
+            fclose(fptr);
+            return;
+        }
+
+        (ratingsData->ratingsCount)++;
+    }
+
+    fclose(fptr);
+}

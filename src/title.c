@@ -39,7 +39,6 @@ void printTitle(const title_t *t) {
     printf("Duration: %d %s\n", t->duration, t->type == typeMovie ? "minutes" : "episodes");
 }
 
-
 bool insertTitle(title_t *t, titlesData_t *titlesData) {
     int res;
     int mode = 0;

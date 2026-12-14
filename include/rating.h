@@ -2,7 +2,8 @@
 #define RATING_PLATFORM_PROJECT_RATING_H
 
 #define COMMENT_LEN 100
-#include "user.h"
+#define RATINGS_MAX_SIZE 200
+
 #include "title.h"
 
 typedef struct {
@@ -11,6 +12,11 @@ typedef struct {
     int score;
     char comment[COMMENT_LEN];
 } rating_t;
+
+typedef struct {
+    rating_t ratings[RATINGS_MAX_SIZE];
+    int ratingsCount;
+} ratingsData_t;
 
 void createRating(rating_t *rating, int userId, int titleId, int score, const char *comment);
 
@@ -25,5 +31,7 @@ void askForScore(int *score);
 void askForComment(char comment[COMMENT_LEN]);
 
 bool insertRating(int userId, int titleId, int score, char comment[COMMENT_LEN]);
+
+void getAllRatings(ratingsData_t *ratingsData);
 
 #endif //RATING_PLATFORM_PROJECT_RATING_H

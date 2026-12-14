@@ -77,7 +77,13 @@ int main() {
     printf("Score: %d", score);
     */
 
-    titlesData_t titlesData = {0};
+    /*titlesData_t titlesData = {0};
     getAllTitles(&titlesData);
-    rateTitleMenu(0, &titlesData);
+    rateTitleMenu(0, &titlesData);*/
+
+    ratingsData_t ratingsData = {0};
+    getAllRatings(&ratingsData);
+    for (int i = 0; i < ratingsData.ratingsCount; ++i) {
+        printRating(&ratingsData.ratings[i]);
+    }
 }
