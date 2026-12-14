@@ -22,4 +22,6 @@ void askForTitle(int *titleId, titlesData_t *titlesData);
 
 void askForScore(int *score);
 
+void askForComment(char comment[COMMENT_LEN]);
+
 #endif //RATING_PLATFORM_PROJECT_RATING_H

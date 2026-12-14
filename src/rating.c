@@ -59,9 +59,19 @@ void askForScore(int *score) {
     }
 }
 
+void askForComment(char comment[COMMENT_LEN]) {
+    printf("Enter a comment about the title (max lenght 100): ");
+    fgets(comment, COMMENT_LEN,stdin);
+    comment[strcspn(comment, "\n")] = 0;
+}
+
 void rateTitleMenu(user_t *user, titlesData_t *titlesData) {
     int titleId;
     int score;
+    char comment[COMMENT_LEN];
     askForTitle(&titleId, titlesData);
     askForScore(&score);
+    askForComment(comment);
+
+    
 }
