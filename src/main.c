@@ -76,7 +76,8 @@ int main() {
     askForScore(&score);
     printf("Score: %d", score);
     */
-    char comment[COMMENT_LEN];
-    askForComment(comment);
-    printf("%s", comment);
+
+    titlesData_t titlesData = {0};
+    getAllTitles(&titlesData);
+    rateTitleMenu(0, &titlesData);
 }

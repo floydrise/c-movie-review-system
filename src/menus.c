@@ -67,7 +67,7 @@ void displayRatingsMenu( userData *usersData) {
 
     do {
         printf("Enter your email: ");
-        scanf(" %49[^\n]", email);
+        scanf("%49[^\n]", email);
         clearBuffer();
 
         for (int i = 0; i < usersData->usersCount; i++) {
