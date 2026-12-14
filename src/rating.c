@@ -84,15 +84,18 @@ void rateTitleMenu(const int userId, titlesData_t *titlesData, ratingsData_t *ra
     int titleId;
     int score;
     char comment[COMMENT_LEN];
+
     askForTitle(&titleId, titlesData);
     askForScore(&score);
     askForComment(comment);
+
     rating_t rating;
     createRating(&rating, userId, titleId, score, comment);
+
     if (insertRating(&rating, ratingsData)) {
-        printf("Score successfully added!");
+        printf("Score successfully added!\n");
     } else {
-        fprintf(stderr, "An error occurred in rateTitleMenu()");
+        fprintf(stderr, "An error occurred in rateTitleMenu()\n");
     }
 }
 
