@@ -32,4 +32,6 @@ void askForComment(char comment[COMMENT_LEN]);
 
 bool insertRating(int userId, int titleId, int score, char comment[COMMENT_LEN]);
 
+void getAllRatings(ratingsData_t *ratingsData);
+
 #endif //RATING_PLATFORM_PROJECT_RATING_H
