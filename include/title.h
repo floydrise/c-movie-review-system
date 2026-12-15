@@ -86,6 +86,6 @@ void deleteTitleById(titlesData_t *titlesData, int titleId);
 
 bool askForTitle(int *titleId, titlesData_t *titlesData);
 
-void listTitlesRatings(ratingsData_t *ratingsData, usersData_t *user_data);
+void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, usersData_t *userData);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

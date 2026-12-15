@@ -25,45 +25,44 @@ void printAllUsers(const usersData_t *usersData) {
 }
 
 void deleteUser(usersData_t *usersData, int userId) {
-
-        // find the index of the user we want to delete
-        int index = -1;
-        for (int i = 0; i < usersData->usersCount; ++i) {
-            if (usersData->users[i].id == userId) {
-                index = i;
-                break;
-            }
+    // find the index of the user we want to delete
+    int index = -1;
+    for (int i = 0; i < usersData->usersCount; ++i) {
+        if (usersData->users[i].id == userId) {
+            index = i;
+            break;
         }
-
-        // return early if we can't find the id
-        if (index == -1) {
-            printf("Something went wrong with finding the userId index");
-            return;
-        }
-
-        // truncate titles array by coppying everything one step back
-        for (int i = index; i < usersData->usersCount - 1; ++i) {
-            usersData->users[i] = usersData->users[i + 1];
-        }
-
-        // decrease count
-        usersData->usersCount--;
-
-        // open file, if not return early and write to stderr
-        FILE *fptr = fopen("../db/titles.txt", "w");
-        if (fptr == nullptr) {
-            fprintf(stderr, "Could not open titles.txt\n");
-            return;
-        }
-
-        FILE *fp = fopen("../db/users.txt", "w");
-
-        for (int i = 0; i < usersData->usersCount; i++) {
-            fprintf(fp, "%d|%s|%s\n", usersData->users[i].id, usersData->users[i].name,
-                    usersData->users[i].email);
-        }
-        fclose(fp);
     }
+
+    // return early if we can't find the id
+    if (index == -1) {
+        printf("Something went wrong with finding the userId index");
+        return;
+    }
+
+    // truncate titles array by coppying everything one step back
+    for (int i = index; i < usersData->usersCount - 1; ++i) {
+        usersData->users[i] = usersData->users[i + 1];
+    }
+
+    // decrease count
+    usersData->usersCount--;
+
+    // open file, if not return early and write to stderr
+    FILE *fptr = fopen("../db/titles.txt", "w");
+    if (fptr == nullptr) {
+        fprintf(stderr, "Could not open titles.txt\n");
+        return;
+    }
+
+    FILE *fp = fopen("../db/users.txt", "w");
+
+    for (int i = 0; i < usersData->usersCount; i++) {
+        fprintf(fp, "%d|%s|%s\n", usersData->users[i].id, usersData->users[i].name,
+                usersData->users[i].email);
+    }
+    fclose(fp);
+}
 
 
 bool insertUser(user_t *user, usersData_t *usersData) {
@@ -129,7 +128,6 @@ bool getAllUsers(usersData_t *usersData) {
                                   usersData->users[usersData->usersCount].email);
 
         if (result == EOF) {
-            printf("All good! Reached end of file.\n");
             break;
         }
 

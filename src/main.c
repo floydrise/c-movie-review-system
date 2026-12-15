@@ -83,15 +83,9 @@ int main() {
 
     ratingsData_t ratingsData = {0};
     getAllRatings(&ratingsData);
-    printf("Before inserting!\n");
-    for (int i = 0; i < ratingsData.ratingsCount; ++i) {
-        printRating(&ratingsData.ratings[i]);
-    }
 
-    rateTitleMenu(0, &titlesData, &ratingsData);
+    usersData_t usersData = {0};
+    getAllUsers(&usersData);
 
-    printf("\nAfter inserting!\n");
-    for (int i = 0; i < ratingsData.ratingsCount; ++i) {
-        printRating(&ratingsData.ratings[i]);
-    }
+    listTitlesRatings(&titlesData, &ratingsData, &usersData);
 }
