@@ -22,7 +22,7 @@ void printRating(rating_t *rating) {
     printf("Comment: %s\n", rating->comment);
 }
 
-void askForTitle(int *titleId, titlesData_t *titlesData) {
+void askForTitle(int *titleId, titlesData_t *titlesData, const int *userId, ratingsData_t *ratingsData) {
     printf("\n***Here's a list of all the titles ***\n");
     int ids[titlesData->titlesCount];
     for (int i = 0; i < titlesData->titlesCount; ++i) {
@@ -41,6 +41,16 @@ void askForTitle(int *titleId, titlesData_t *titlesData) {
         const void *foundElement = bsearch(titleId, ids, titlesData->titlesCount, sizeof(int), compareInts);
 
         if (foundElement != nullptr) {
+            bool exitLoop = false;
+            for (int i = 0; i < ratingsData->ratingsCount; ++i) {
+                if (*userId == ratingsData->ratings[i].userId && *titleId == ratingsData->ratings[i].titleId) {
+                    printf("You've already written a review for this title! Try another one!\n");
+                    exitLoop = true;
+                    break;
+                }
+            }
+
+            if (exitLoop) continue;
             break;
         }
 
@@ -85,7 +95,7 @@ void rateTitleMenu(const int userId, titlesData_t *titlesData, ratingsData_t *ra
     int score;
     char comment[COMMENT_LEN];
 
-    askForTitle(&titleId, titlesData);
+    askForTitle(&titleId, titlesData, &userId, ratingsData);
     askForScore(&score);
     askForComment(comment);
 

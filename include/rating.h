@@ -24,7 +24,7 @@ void printRating(rating_t *rating);
 
 void rateTitleMenu(int userId, titlesData_t *titlesData, ratingsData_t *ratingsData);
 
-void askForTitle(int *titleId, titlesData_t *titlesData);
+void askForTitle(int *titleId, titlesData_t *titlesData, const int *userId, ratingsData_t *ratingsData);
 
 void askForScore(int *score);
 
