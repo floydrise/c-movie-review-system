@@ -59,7 +59,7 @@ void displayTitlesMenu() {
 }
 
 
-void displayRatingsMenu( userData *usersData) {
+void displayRatingsMenu( usersData_t *usersData) {
     // TODO: [email identification] the program asks for the user's email address
     int found = false;
     char email[50];
@@ -102,7 +102,7 @@ void displayStatisticsMenu() {
     // TODO: Everything
 }
 
-void displayAdministrationMenu(user_t *u, userData *usersData, title_t *t, titlesData_t *titlesData) {
+void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, titlesData_t *titlesData) {
     int mode = 0;
     char input[50];
 

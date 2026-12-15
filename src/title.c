@@ -1,7 +1,11 @@
 #include "../include/title.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+#include "../include/rating.h"
+#include "../include/user.h"
 #include "../include/utils.h"
 
 void createTitle(title_t *t, const int id, const char *name, const titleType type, const int releaseYear,
@@ -243,4 +247,63 @@ void deleteTitleById(titlesData_t *titlesData, int titleId) {
     }
 
     fclose(fptr);
+}
+
+bool askForTitle(int *titleId, titlesData_t *titlesData) {
+    int ids[titlesData->titlesCount];
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        ids[i] = titlesData->titles[i].id;
+    }
+
+    while (true) {
+        printf("Which title are you interested in (write ID number): ");
+        int res = scanf("%d", titleId);
+
+        if (!clearBufferIntegers(res)) continue;
+
+        // affirm id exists https://www.geeksforgeeks.org/c/how-to-use-bsearch-with-array-in-c/
+        const void *foundElement = bsearch(titleId, ids, titlesData->titlesCount, sizeof(int), compareInts);
+
+        if (foundElement != nullptr) {
+            return true;
+        }
+        printf("This ID does not exist. Try again!\n");
+    }
+}
+
+void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, usersData_t *userData) {
+    // hold the title id
+    int titleId;
+    // ask for user input
+    askForTitle(&titleId, titlesData);
+    // pointer to the name of the title
+    char *titleName = nullptr;
+
+    // get the title name
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        if (titleId == titlesData->titles[i].id) {
+            titleName = titlesData->titles[i].name;
+            break;
+        }
+    }
+
+    printf("Title: %s\n~~~~~~~~~~~~~~~~~~~~~~~~~\n", titleName);
+
+    for (int i = 0; i < ratingsData->ratingsCount; ++i) {
+        const rating_t *currentRating = &ratingsData->ratings[i];
+        if (currentRating->titleId == titleId) {
+            // find the reviewer's name
+            for (int j = 0; j < userData->usersCount; ++j) {
+                user_t *currentUser = &userData->users[j];
+                if (currentRating->userId == currentUser->id) {
+                    printf("Reviewer: %s\n", currentUser->name);
+                    break;
+                }
+            }
+
+            printf("Score: %d\n", currentRating->score);
+            printf("Comment: %s\n", currentRating->comment);
+            printf("\n");
+        }
+    }
 }

@@ -4,16 +4,16 @@
 #define COMMENT_LEN 100
 #define RATINGS_MAX_SIZE 200
 
-#include "title.h"
+typedef struct titlesData titlesData_t;
 
-typedef struct {
+typedef struct rating {
     int userId;
     int titleId;
     int score;
     char comment[COMMENT_LEN];
 } rating_t;
 
-typedef struct {
+typedef struct ratingsData {
     rating_t ratings[RATINGS_MAX_SIZE];
     int ratingsCount;
 } ratingsData_t;
@@ -24,7 +24,7 @@ void printRating(rating_t *rating);
 
 void rateTitleMenu(int userId, titlesData_t *titlesData, ratingsData_t *ratingsData);
 
-void askForTitle(int *titleId, titlesData_t *titlesData, const int *userId, ratingsData_t *ratingsData);
+
 
 void askForScore(int *score);
 

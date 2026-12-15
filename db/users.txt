@@ -1,4 +1,5 @@
 0|Stefan Petrov|floydrise@gmail.com
 1|Stanimira Kostova|st.kostova@gmail.com
+2|John Smith|j_smith@yahoo.com
 3|Nina Petrova|ninon_72@gmail.com
-4|Stanimira|st@kostova.com
+4|Jessica Simpson|jess_simpson@gmail.com
