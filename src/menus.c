@@ -59,19 +59,21 @@ void displayTitlesMenu() {
 }
 
 
-void displayRatingsMenu(user_t users[USERS_MAX_SIZE], const int *userCount) {
+void displayRatingsMenu( userData *usersData) {
     // TODO: [email identification] the program asks for the user's email address
     int found = false;
     char email[50];
+    user_t *user;
 
     do {
         printf("Enter your email: ");
-        scanf(" %49[^\n]", email);
+        scanf("%49[^\n]", email);
         clearBuffer();
 
-        for (int i = 0; i < *userCount; i++) {
-            if (strcmp(email, users[i].email) == 0) {
+        for (int i = 0; i < usersData->usersCount; i++) {
+            if (strcmp(email, usersData->users[i].email) == 0) {
                 found = true;
+                user = &usersData->users[i];
                 break;
             }
         }
@@ -82,7 +84,7 @@ void displayRatingsMenu(user_t users[USERS_MAX_SIZE], const int *userCount) {
     } while (found == false);
 
     printf("Welcome!\n");
-    
+
     int mode = 0;
     do {
         printf("\n*** Ratings ***\n");
@@ -100,8 +102,7 @@ void displayStatisticsMenu() {
     // TODO: Everything
 }
 
-void displayAdministrationMenu(user_t *u, user_t users[USERS_MAX_SIZE], int *userCount, title_t *t,
-                               title_t titles[TITLES_MAX_SIZE], int *titlesCount) {
+void displayAdministrationMenu(user_t *u, userData *usersData, title_t *t, titlesData_t *titlesData) {
     int mode = 0;
     char input[50];
 
@@ -136,23 +137,23 @@ void displayAdministrationMenu(user_t *u, user_t users[USERS_MAX_SIZE], int *use
         int titlesId, userId;
         switch (mode) {
             case 1:
-                insertTitle(t, titles, titlesCount);
+                insertTitle(t, titlesData);
                 break;
             case 2:
                 printf("Enter title's ID to delete it:\n");
                 clearBufferIntegers(scanf("%d", &titlesId));
-                deleteTitleById(titles, titlesId, titlesCount);
+                deleteTitleById(titlesData, titlesId);
                 break;
             case 3:
-                insertUser(u, users, userCount);
+                insertUser(u, usersData);
                 break;
             case 4:
-                printAllUsers(users, userCount);
+                printAllUsers(usersData);
                 break;
             case 5:
                 printf("Enter user's ID to delete it:\n");
                 clearBufferIntegers(scanf("%d", &userId));
-                deleteUser(users, userId, userCount);
+                deleteUser(usersData, userId);
                 break;
             case 6:
                 displayMainMenu();
