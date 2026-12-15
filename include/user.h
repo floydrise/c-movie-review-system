@@ -20,10 +20,10 @@ typedef struct user {
     char email[USER_EMAIL_LEN];
 } user_t;
 
-typedef struct userData {
+typedef struct usersData {
     user_t users[USERS_MAX_SIZE];
     int usersCount;
-} userData;
+} usersData_t;
 
 /**
  * @brief Initialise a user structure with the provided values.
@@ -49,7 +49,7 @@ void createUser(user_t *user, int id, const char *username, const char *email);
  * @param usersData Pointer to the user data to print.
  *
  */
-void printAllUsers(const userData *usersData);
+void printAllUsers(const usersData_t *usersData);
 
 /**
  * @brief Insert a new user into the DB (users.txt).
@@ -62,7 +62,7 @@ void printAllUsers(const userData *usersData);
  * @param usersData User records and their current count.
  * @return a boolean value
  */
-bool insertUser(user_t *user, userData *usersData);
+bool insertUser(user_t *user, usersData_t *usersData);
 
 /**
  * @brief Load user records from the database file into memory.
@@ -78,7 +78,7 @@ bool insertUser(user_t *user, userData *usersData);
  * @param usersData User data to populate with database records.
  * @return true if the records were loaded successfully, false otherwise.
  */
-bool getAllUsers(userData *usersData);
+bool getAllUsers(usersData_t *usersData);
 
 
 /**
@@ -93,5 +93,5 @@ bool getAllUsers(userData *usersData);
  * @param email Email address of the user to delete.
  */
 
-void deleteUser(userData *usersData, int userId);
+void deleteUser(usersData_t *usersData, int userId);
 #endif //RATING_PLATFORM_PROJECT_USER_H

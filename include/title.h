@@ -6,6 +6,8 @@
 #define TITLE_DIRECTOR_LEN 100
 #define TITLES_MAX_SIZE 100
 
+typedef struct ratingsData ratingsData_t;
+typedef struct usersData usersData_t;
 
 typedef enum titleType : int { typeMovie = 1, typeSeries } titleType;
 
@@ -81,5 +83,9 @@ bool insertTitle(title_t *t, titlesData_t *titlesData);
 void getAllTitles(titlesData_t *titlesData);
 
 void deleteTitleById(titlesData_t *titlesData, int titleId);
+
+bool askForTitle(int *titleId, titlesData_t *titlesData);
+
+void listTitlesRatings(ratingsData_t *ratingsData, usersData_t *user_data);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

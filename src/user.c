@@ -13,7 +13,7 @@ void createUser(user_t *user, const int id, const char *username, const char *em
     user->email[USER_EMAIL_LEN - 1] = '\0';
 }
 
-void printAllUsers(const userData *usersData) {
+void printAllUsers(const usersData_t *usersData) {
     for (int i = 0; i < usersData->usersCount; i++) {
         user_t user = usersData->users[i];
         printf("\n*** USER ***\n");
@@ -24,7 +24,7 @@ void printAllUsers(const userData *usersData) {
     }
 }
 
-void deleteUser(userData *usersData, int userId) {
+void deleteUser(usersData_t *usersData, int userId) {
 
         // find the index of the user we want to delete
         int index = -1;
@@ -66,7 +66,7 @@ void deleteUser(userData *usersData, int userId) {
     }
 
 
-bool insertUser(user_t *user, userData *usersData) {
+bool insertUser(user_t *user, usersData_t *usersData) {
     FILE *fp = fopen("../db/users.txt", "a");
     if (fp == NULL) {
         //! use fprintf() to print to the error stream
@@ -113,7 +113,7 @@ bool insertUser(user_t *user, userData *usersData) {
     return true;
 }
 
-bool getAllUsers(userData *usersData) {
+bool getAllUsers(usersData_t *usersData) {
     FILE *fptr = fopen("../db/users.txt", "r");
     if (fptr == NULL) {
         fprintf(stderr, "ERROR: Could not open users.txt!");

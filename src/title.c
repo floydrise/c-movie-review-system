@@ -1,5 +1,6 @@
 #include "../include/title.h"
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include "../include/utils.h"
@@ -243,4 +244,26 @@ void deleteTitleById(titlesData_t *titlesData, int titleId) {
     }
 
     fclose(fptr);
+}
+
+bool askForTitle(int *titleId, titlesData_t *titlesData) {
+    int ids[titlesData->titlesCount];
+    for (int i = 0; i < titlesData->titlesCount; ++i) {
+        ids[i] = titlesData->titles[i].id;
+    }
+
+    while (true) {
+        printf("Which title are you interested in (write ID number): ");
+        int res = scanf("%d", titleId);
+
+        if (!clearBufferIntegers(res)) continue;
+
+        // affirm id exists https://www.geeksforgeeks.org/c/how-to-use-bsearch-with-array-in-c/
+        const void *foundElement = bsearch(titleId, ids, titlesData->titlesCount, sizeof(int), compareInts);
+
+        if (foundElement != nullptr) {
+            return true;
+        }
+        printf("This ID does not exist. Try again!\n");
+    }
 }

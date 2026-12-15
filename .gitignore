@@ -1,3 +1,6 @@
 .idea
 cmake-build-debug
 task.pdf
+db/dummy_ratings.txt
+db/dummy_titles.txt
+db/dummy_users.txt

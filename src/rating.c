@@ -1,10 +1,11 @@
-#include "../include/rating.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "../include/utils.h"
+#include "../include/rating.h"
+#include "../include/title.h"
+
 
 void createRating(rating_t *rating, int userId, int titleId, const int score, const char *comment) {
     rating->userId = userId;
@@ -20,42 +21,6 @@ void printRating(rating_t *rating) {
     printf("Title ID: %d\n", rating->titleId);
     printf("Score: %d\n", rating->score);
     printf("Comment: %s\n", rating->comment);
-}
-
-void askForTitle(int *titleId, titlesData_t *titlesData, const int *userId, ratingsData_t *ratingsData) {
-    printf("\n***Here's a list of all the titles ***\n");
-    int ids[titlesData->titlesCount];
-    for (int i = 0; i < titlesData->titlesCount; ++i) {
-        printTitle(&titlesData->titles[i]);
-        ids[i] = titlesData->titles[i].id;
-        printf("\n");
-    }
-
-    while (true) {
-        printf("Which title do you want to review (write ID number): ");
-        int res = scanf("%d", titleId);
-
-        if (!clearBufferIntegers(res)) continue;
-
-        // affirm id exists https://www.geeksforgeeks.org/c/how-to-use-bsearch-with-array-in-c/
-        const void *foundElement = bsearch(titleId, ids, titlesData->titlesCount, sizeof(int), compareInts);
-
-        if (foundElement != nullptr) {
-            bool exitLoop = false;
-            for (int i = 0; i < ratingsData->ratingsCount; ++i) {
-                if (*userId == ratingsData->ratings[i].userId && *titleId == ratingsData->ratings[i].titleId) {
-                    printf("You've already written a review for this title! Try another one!\n");
-                    exitLoop = true;
-                    break;
-                }
-            }
-
-            if (exitLoop) continue;
-            break;
-        }
-
-        printf("This ID does not exist. Try again!\n");
-    }
 }
 
 void askForScore(int *score) {
@@ -95,7 +60,21 @@ void rateTitleMenu(const int userId, titlesData_t *titlesData, ratingsData_t *ra
     int score;
     char comment[COMMENT_LEN];
 
-    askForTitle(&titleId, titlesData, &userId, ratingsData);
+
+    bool exitLoop = false;
+    while (true) {
+        askForTitle(&titleId, titlesData);
+        for (int i = 0; i < ratingsData->ratingsCount; ++i) {
+            if (userId == ratingsData->ratings[i].userId && titleId == ratingsData->ratings[i].titleId) {
+                printf("You've already written a review for this title! Try another one!\n");
+                exitLoop = false;
+                break;
+            }
+            exitLoop = true;
+        }
+
+        if (exitLoop) break;
+    }
     askForScore(&score);
     askForComment(comment);
 

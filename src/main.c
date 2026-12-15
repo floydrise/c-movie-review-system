@@ -10,7 +10,7 @@
 
 int main() {
     /*user_t u = {0};
-    userData usersData = {0};
+    usersData_t usersData = {0};
     getAllUsers(&usersData);
     printAllUsers(&usersData);
 
@@ -26,7 +26,7 @@ int main() {
 
     displayRatingsMenu(&users);*/
 
-    /*userData users = {0};
+    /*usersData_t users = {0};
      if (getAllUsers(&users)) {
          printAllUsers(&users);
      }
@@ -63,7 +63,7 @@ int main() {
     /*title_t t = {0};
     titlesData_t titlesData = {0};
 
-    userData usersData = {0};
+    usersData_t usersData = {0};
     if (getAllUsers(&usersData)) {
         printAllUsers(&usersData);
     }
