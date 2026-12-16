@@ -337,6 +337,47 @@ void searchTitleByGenre(titlesData_t *titlesData) {
 }
 
 void searchTitleByType(titlesData_t *titlesData) {
+    char typeInput[7];
+    char exit = 0;
+    while (exit != 'n') {
+        printf("What type are you interested in (movie/series): ");
+        scanf("%s", typeInput);
+        clearBuffer();
+
+        printf("\nTitles with the type %s\n", typeInput);
+        printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\n");
+
+        if (strcmp(typeInput, "movie") != 0 && strcmp(typeInput, "series") != 0) {
+            printf("Input should be 'movie' or 'series'!\n");
+            continue;
+        }
+
+        if (strcmp(typeInput, "movie") == 0) {
+            for (int i = 0; i < titlesData->titlesCount; ++i) {
+                title_t *currentTitle = &titlesData->titles[i];
+                if (currentTitle->type == typeMovie) {
+                    printTitle(currentTitle);
+                    printf("\n");
+                }
+            }
+        }
+
+        if (strcmp(typeInput, "series") == 0) {
+            for (int i = 0; i < titlesData->titlesCount; ++i) {
+                title_t *currentTitle = &titlesData->titles[i];
+                if (currentTitle->type == typeSeries) {
+                    printTitle(currentTitle);
+                    printf("\n");
+                }
+            }
+        }
+
+        while (true) {
+            printf("Do you want to try again (y/n): ");
+            scanf("%c", &exit);
+            if (exit == 'y' || exit == 'n') break;
+        }
+    }
 }
 
 void searchTitleByYear(titlesData_t *titlesData) {
