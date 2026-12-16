@@ -84,8 +84,17 @@ void getAllTitles(titlesData_t *titlesData);
 
 void deleteTitleById(titlesData_t *titlesData, int titleId);
 
-bool askForTitle(int *titleId, titlesData_t *titlesData);
+bool askForTitle(int *titleId, const titlesData_t *titlesData);
 
-void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, usersData_t *userData);
+void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsData, usersData_t *userData);
 
+void filterTitlesMenu(titlesData_t *titlesData);
+
+void searchTitleByGenre(const titlesData_t *titlesData);
+
+void searchTitleByType(titlesData_t *titlesData);
+
+void searchTitleByYear(const titlesData_t *titlesData);
+
+void searchTitleByAll(const titlesData_t *titlesData);
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
