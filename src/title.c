@@ -90,9 +90,9 @@ bool insertTitle(title_t *t, titlesData_t *titlesData) {
         // example 2 used
         const time_t now = time(nullptr);
         const struct tm *localNow = localtime(&now);
+        const int currentYear = localNow->tm_year + 1900;
 
         int inReleaseYear = 0;
-        const int currentYear = localNow->tm_year + 1900;
 
         do {
             printf("Enter release year (1900 - %d): ", currentYear);
@@ -331,6 +331,7 @@ void searchTitleByGenre(titlesData_t *titlesData) {
         while (true) {
             printf("Do you want to try again (y/n): ");
             scanf("%c", &exit);
+            clearBuffer();
             if (exit == 'y' || exit == 'n') break;
         }
     }
@@ -373,14 +374,49 @@ void searchTitleByType(titlesData_t *titlesData) {
         }
 
         while (true) {
-            printf("Do you want to try again (y/n): ");
+            printf("Do you want to look for another type (y/n): ");
             scanf("%c", &exit);
+            clearBuffer();
             if (exit == 'y' || exit == 'n') break;
         }
     }
 }
 
 void searchTitleByYear(titlesData_t *titlesData) {
+    const time_t now = time(nullptr);
+    const struct tm *localNow = localtime(&now);
+    const int currentYear = localNow->tm_year + 1900;
+    int inputYear = 0;
+    char exit = 0;
+
+    while (exit != 'n') {
+        printf("Input release year: ");
+        scanf("%d", &inputYear);
+        clearBuffer();
+
+        if (inputYear < 1900 || inputYear > currentYear) {
+            printf("Release year should be between 1900 and %d. Try again!\n", currentYear);
+            continue;
+        }
+
+        printf("Titles released in %d\n", inputYear);
+        printf("~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+
+        for (int i = 0; i < titlesData->titlesCount; ++i) {
+            const title_t *currentTitle = &titlesData->titles[i];
+            if (currentTitle->releaseYear == inputYear) {
+                printTitle(currentTitle);
+                printf("\n");
+            }
+        }
+
+        while (true) {
+            printf("Do you want to look for another release year (y/n): ");
+            scanf("%c", &exit);
+            clearBuffer();
+            if (exit == 'y' || exit == 'n') break;
+        }
+    }
 }
 
 void searchTitleByAll(titlesData_t *titlesData) {
