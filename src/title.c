@@ -202,7 +202,7 @@ void getAllTitles(titlesData_t *titlesData) {
     fclose(fptr);
 }
 
-void deleteTitleById(titlesData_t *titlesData, int titleId) {
+void deleteTitleById(titlesData_t *titlesData, const int titleId) {
     // find the index of the title we want to delete
     int index = -1;
     for (int i = 0; i < titlesData->titlesCount; ++i) {
@@ -249,7 +249,7 @@ void deleteTitleById(titlesData_t *titlesData, int titleId) {
     fclose(fptr);
 }
 
-bool askForTitle(int *titleId, titlesData_t *titlesData) {
+bool askForTitle(int *titleId, const titlesData_t *titlesData) {
     int ids[titlesData->titlesCount];
     for (int i = 0; i < titlesData->titlesCount; ++i) {
         ids[i] = titlesData->titles[i].id;
@@ -271,7 +271,7 @@ bool askForTitle(int *titleId, titlesData_t *titlesData) {
     }
 }
 
-void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, usersData_t *userData) {
+void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsData, usersData_t *userData) {
     // hold the title id
     int titleId;
     // ask for user input
@@ -308,7 +308,7 @@ void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, use
     }
 }
 
-void searchTitleByGenre(titlesData_t *titlesData) {
+void searchTitleByGenre(const titlesData_t *titlesData) {
     char genreInput[TITLE_GENRE_LEN];
     int counter = 0;
     char exit = 0;
@@ -382,7 +382,7 @@ void searchTitleByType(titlesData_t *titlesData) {
     }
 }
 
-void searchTitleByYear(titlesData_t *titlesData) {
+void searchTitleByYear(const titlesData_t *titlesData) {
     const time_t now = time(nullptr);
     const struct tm *localNow = localtime(&now);
     const int currentYear = localNow->tm_year + 1900;
@@ -419,7 +419,62 @@ void searchTitleByYear(titlesData_t *titlesData) {
     }
 }
 
-void searchTitleByAll(titlesData_t *titlesData) {
+void searchTitleByAll(const titlesData_t *titlesData) {
+    const time_t now = time(nullptr);
+    const struct tm *localNow = localtime(&now);
+    const int currentYear = localNow->tm_year + 1900;
+    char genreInput[TITLE_GENRE_LEN];
+    char typeInput[7];
+    char exit = 0;
+
+    while (exit != 'n') {
+        printf("What genre are you interested in: ");
+        scanf(" %49[^\n]", genreInput);
+        clearBuffer();
+
+        printf("What type are you interested in (movie/series): ");
+        scanf("%6s", typeInput);
+        clearBuffer();
+
+        if (strcmp(typeInput, "movie") != 0 && strcmp(typeInput, "series") != 0) {
+            printf("Input should be 'movie' or 'series'!\n");
+            continue;
+        }
+
+        int inputYear = 0;
+        printf("Input release year: ");
+        const int result = scanf("%d", &inputYear);
+        if (!clearBufferIntegers(result)) continue;
+
+        if (inputYear < 1900 || inputYear > currentYear) {
+            printf("Release year should be between 1900 and %d. Try again!\n", currentYear);
+            continue;
+        }
+
+        printf("Titles matching genre %s, type %s, and release year %d\n", genreInput, typeInput, inputYear);
+        printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+
+        int counter = 0;
+        const titleType inputType = strcmp(typeInput, "movie") == 0 ? typeMovie : typeSeries;
+        for (int i = 0; i < titlesData->titlesCount; ++i) {
+            const title_t *currentTitle = &titlesData->titles[i];
+            if (strcmp(currentTitle->genre, genreInput) == 0 && currentTitle->type == inputType &&
+                currentTitle->releaseYear == inputYear) {
+                printTitle(currentTitle);
+                printf("\n");
+                ++counter;
+            }
+        }
+
+        if (counter == 0) printf("Could not find titles matching all filters ...\n");
+
+        while (true) {
+            printf("Do you want to search again (y/n): ");
+            scanf("%c", &exit);
+            clearBuffer();
+            if (exit == 'y' || exit == 'n') break;
+        }
+    }
 }
 
 void filterTitlesMenu(titlesData_t *titlesData) {
