@@ -24,12 +24,11 @@ void printRating(rating_t *rating);
 
 void rateTitleMenu(int userId, titlesData_t *titlesData, ratingsData_t *ratingsData);
 
-
-
 void askForScore(int *score);
 
 void askForComment(char comment[COMMENT_LEN]);
 
+// insert format: userId|titleId|score|comment
 bool insertRating(rating_t *rating, ratingsData_t *ratingsData);
 
 void getAllRatings(ratingsData_t *ratingsData);

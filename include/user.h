@@ -4,6 +4,7 @@
 #define USER_NAME_LEN 100
 #define USER_EMAIL_LEN 100
 #define USERS_MAX_SIZE 50
+#include "rating.h"
 
 /**
  * @brief Represents a user record.
@@ -90,8 +91,7 @@ bool getAllUsers(usersData_t *usersData);
  *
  * @param usersData User data containing the loaded users.
  * @param userId ID of the user to delete.
- * @param email Email address of the user to delete.
  */
 
-void deleteUser(usersData_t *usersData, int userId);
+void deleteUser(usersData_t *usersData, int userId, ratingsData_t *ratingsData);
 #endif //RATING_PLATFORM_PROJECT_USER_H

@@ -97,4 +97,5 @@ void searchTitleByType(titlesData_t *titlesData);
 void searchTitleByYear(const titlesData_t *titlesData);
 
 void searchTitleByAll(const titlesData_t *titlesData);
+
 #endif //RATING_PLATFORM_PROJECT_TITLE_H

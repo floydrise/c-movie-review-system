@@ -59,7 +59,7 @@ void displayTitlesMenu() {
 }
 
 
-void displayRatingsMenu( usersData_t *usersData) {
+void displayRatingsMenu(usersData_t *usersData) {
     // TODO: [email identification] the program asks for the user's email address
     int found = false;
     char email[50];
@@ -102,7 +102,8 @@ void displayStatisticsMenu() {
     // TODO: Everything
 }
 
-void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, titlesData_t *titlesData) {
+void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, titlesData_t *titlesData,
+                               ratingsData_t *ratingsData) {
     int mode = 0;
     char input[50];
 
@@ -153,11 +154,14 @@ void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, ti
             case 5:
                 printf("Enter user's ID to delete it:\n");
                 clearBufferIntegers(scanf("%d", &userId));
-                deleteUser(usersData, userId);
+                deleteUser(usersData, userId, ratingsData);
                 break;
             case 6:
                 displayMainMenu();
                 return;
+            default:
+                printf("An error in menus.c\n");
+                break;
         }
         mode = 0;
     } while (mode < 1 || mode > 6);

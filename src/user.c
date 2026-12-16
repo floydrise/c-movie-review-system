@@ -24,7 +24,7 @@ void printAllUsers(const usersData_t *usersData) {
     }
 }
 
-void deleteUser(usersData_t *usersData, int userId) {
+void deleteUser(usersData_t *usersData, const int userId, ratingsData_t *ratingsData) {
     // find the index of the user we want to delete
     int index = -1;
     for (int i = 0; i < usersData->usersCount; ++i) {
@@ -36,11 +36,11 @@ void deleteUser(usersData_t *usersData, int userId) {
 
     // return early if we can't find the id
     if (index == -1) {
-        printf("Something went wrong with finding the userId index");
+        printf("Something went wrong with finding the userId index\n");
         return;
     }
 
-    // truncate titles array by coppying everything one step back
+    // truncate users array by coppying everything one step back
     for (int i = index; i < usersData->usersCount - 1; ++i) {
         usersData->users[i] = usersData->users[i + 1];
     }
@@ -48,20 +48,53 @@ void deleteUser(usersData_t *usersData, int userId) {
     // decrease count
     usersData->usersCount--;
 
+    // delete all reviews by this user
+    while (true) {
+        int ratingIndex = -1;
+        for (int i = 0; i < ratingsData->ratingsCount; ++i) {
+            rating_t *currentRating = &ratingsData->ratings[i];
+            if (currentRating->userId == userId) {
+                ratingIndex = i;
+            }
+        }
+
+        if (ratingIndex == -1) {
+            break;
+        }
+        for (int i = ratingIndex; i < ratingsData->ratingsCount - 1; ++i) {
+            ratingsData->ratings[i] = ratingsData->ratings[i + 1];
+        }
+        (ratingsData->ratingsCount)--;
+    }
+
+
     // open file, if not return early and write to stderr
-    FILE *fptr = fopen("../db/titles.txt", "w");
-    if (fptr == nullptr) {
-        fprintf(stderr, "Could not open titles.txt\n");
+    FILE *fpUsers = fopen("../db/users.txt", "w");
+
+    if (fpUsers == nullptr) {
+        fprintf(stderr, "Could not open users.txt\n");
         return;
     }
 
-    FILE *fp = fopen("../db/users.txt", "w");
-
     for (int i = 0; i < usersData->usersCount; i++) {
-        fprintf(fp, "%d|%s|%s\n", usersData->users[i].id, usersData->users[i].name,
+        fprintf(fpUsers, "%d|%s|%s\n", usersData->users[i].id, usersData->users[i].name,
                 usersData->users[i].email);
     }
-    fclose(fp);
+    fclose(fpUsers);
+
+    FILE *fpRatings = fopen("../db/ratings.txt", "w");
+
+    if (fpRatings == nullptr) {
+        fprintf(stderr, "Could not open ratings.txt\n");
+        return;
+    }
+
+    for (int i = 0; i < ratingsData->ratingsCount; i++) {
+        rating_t *currentRating = &ratingsData->ratings[i];
+        fprintf(fpRatings, "%d|%d|%d|%s\n", currentRating->userId, currentRating->titleId, currentRating->score,
+                currentRating->comment);
+    }
+    fclose(fpRatings);
 }
 
 

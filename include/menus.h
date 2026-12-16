@@ -17,6 +17,6 @@ void displayRatingsMenu(usersData_t *usersData);
 
 void displayStatisticsMenu();
 
-void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, titlesData_t *titlesData);
+void displayAdministrationMenu(user_t *u, usersData_t *usersData, title_t *t, titlesData_t *titlesData, ratingsData_t *ratingsData);
 
 #endif //RATINGPLATFORMPROJECT_MENUS_H
