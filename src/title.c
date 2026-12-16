@@ -307,3 +307,77 @@ void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, use
         }
     }
 }
+
+void searchTitleByGenre(titlesData_t *titlesData) {
+    char genreInput[TITLE_GENRE_LEN];
+    int counter = 0;
+    char exit = 0;
+
+    while (exit != 'n') {
+        printf("What genre are you interested in: ");
+        scanf("%s", genreInput);
+        clearBuffer();
+
+        printf("The following titles have genre %s\n", genreInput);
+        printf("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n");
+
+        for (int i = 0; i < titlesData->titlesCount; ++i) {
+            if (strcmp(genreInput, titlesData->titles[i].genre) == 0) {
+                printTitle(&titlesData->titles[i]);
+                ++counter;
+            }
+        }
+        if (counter == 0) printf("Could not find titles with this genre ...\n");
+        while (true) {
+            printf("Do you want to try again (y/n): ");
+            scanf("%c", &exit);
+            if (exit == 'y' || exit == 'n') break;
+        }
+    }
+}
+
+void searchTitleByType(titlesData_t *titlesData) {
+}
+
+void searchTitleByYear(titlesData_t *titlesData) {
+}
+
+void searchTitleByAll(titlesData_t *titlesData) {
+}
+
+void filterTitlesMenu(titlesData_t *titlesData) {
+    printf("1. Search by genre\n");
+    printf("2. Search by type\n");
+    printf("3. Search by release year\n");
+    printf("4. Combination of all\n");
+    printf("Choose a filter you'd like to set: ");
+
+    int userInput;
+    while (true) {
+        int res = scanf("%d", &userInput);
+        if (!clearBufferIntegers(res)) continue;
+        if (userInput < 1 || userInput > 4) {
+            printf("Input should be between 1 and 4! Try again.\n");
+            continue;
+        }
+        break;
+    }
+
+    switch (userInput) {
+        case 1:
+            searchTitleByGenre(titlesData);
+            break;
+        case 2:
+            searchTitleByType(titlesData);
+            break;
+        case 3:
+            searchTitleByYear(titlesData);
+            break;
+        case 4:
+            searchTitleByAll(titlesData);
+            break;
+        default:
+            printf("An error occurred!");
+            break;
+    }
+}

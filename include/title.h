@@ -88,4 +88,13 @@ bool askForTitle(int *titleId, titlesData_t *titlesData);
 
 void listTitlesRatings(titlesData_t *titlesData, ratingsData_t *ratingsData, usersData_t *userData);
 
+void filterTitlesMenu(titlesData_t *titlesData);
+
+void searchTitleByGenre(titlesData_t *titlesData);
+
+void searchTitleByType(titlesData_t *titlesData);
+
+void searchTitleByYear(titlesData_t *titlesData);
+
+void searchTitleByAll(titlesData_t *titlesData);
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
