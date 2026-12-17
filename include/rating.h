@@ -33,4 +33,6 @@ bool insertRating(rating_t *rating, ratingsData_t *ratingsData);
 
 void getAllRatings(ratingsData_t *ratingsData);
 
+void deleteRating(ratingsData_t *ratingsData,int userId);
+
 #endif //RATING_PLATFORM_PROJECT_RATING_H

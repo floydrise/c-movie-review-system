@@ -13,7 +13,7 @@ void displayMainMenu();
 
 void displayTitlesMenu();
 
-void displayRatingsMenu(usersData_t *usersData);
+void displayRatingsMenu(usersData_t *usersData,ratingsData_t *ratingsData,titlesData_t *titlesData);
 
 void displayStatisticsMenu();
 

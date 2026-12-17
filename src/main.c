@@ -81,13 +81,14 @@ int main() {
     titlesData_t titlesData = {0};
     getAllTitles(&titlesData);
 
-    /*ratingsData_t ratingsData = {0};
+    ratingsData_t ratingsData = {0};
     getAllRatings(&ratingsData);
 
     usersData_t usersData = {0};
     getAllUsers(&usersData);
 
-    listTitlesRatings(&titlesData, &ratingsData, &usersData);*/
+   // listTitlesRatings(&titlesData, &ratingsData, &usersData);
+displayRatingsMenu(&usersData,&ratingsData,&titlesData);
 
-    filterTitlesMenu(&titlesData);
+    //filterTitlesMenu(&titlesData);
 }
