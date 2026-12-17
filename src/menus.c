@@ -59,7 +59,7 @@ void displayTitlesMenu() {
 }
 
 
-void displayRatingsMenu(usersData_t *usersData) {
+void displayRatingsMenu(usersData_t *usersData, ratingsData_t *ratingsData, titlesData_t *titlesData) {
     // TODO: [email identification] the program asks for the user's email address
     int found = false;
     char email[50];
@@ -95,7 +95,16 @@ void displayRatingsMenu(usersData_t *usersData) {
         int result = scanf("%d", &mode);
         clearBufferIntegers(result);
     } while (mode < 1 || mode > 3);
+
+    switch (mode) {
+        case 1: rateTitleMenu(user->id, titlesData, ratingsData);
+            break;
+        case 2: deleteRating(ratingsData, user->id);
+            break;
+        case 3: displayMainMenu();
+    }
 }
+
 
 void displayStatisticsMenu() {
     printf("\n*** Statistics Menu ***\n");

@@ -13,6 +13,7 @@ void createRating(rating_t *rating, int userId, int titleId, const int score, co
     rating->score = score; // rating should be between 1 and 5, make sure you validate when taking user input
     strncpy(rating->comment, comment, COMMENT_LEN - 1);
     rating->comment[COMMENT_LEN - 1] = '\0';
+
 }
 
 void printRating(rating_t *rating) {
@@ -125,4 +126,62 @@ void getAllRatings(ratingsData_t *ratingsData) {
     }
 
     fclose(fptr);
+}
+
+void deleteRating(ratingsData_t *ratingsData, int userId) {
+    bool found = false;
+    for (int i = 0; i < ratingsData->ratingsCount; i++) {
+        if (ratingsData->ratings[i].userId == userId) {
+            printf("*** Rating:***\n");
+            printf("Title ID: %d\n", ratingsData->ratings[i].titleId);
+            printf("Score: %d\n", ratingsData->ratings[i].score);
+            printf("Comment: %s\n", ratingsData->ratings[i].comment);
+            printf("--------------------\n");
+            found = true;
+        }
+    }
+
+    if (found == false) {
+        printf("You have no ratings!\n");
+        return;
+    }
+
+    int foundIndex = -1;
+    do {
+        printf("Enter title id to delete its rating:\n");
+        int titleId;
+        int res = scanf("%d", &titleId);
+        clearBufferIntegers(res);
+        for (int i = 0; i < ratingsData->ratingsCount; i++) {
+            rating_t *currentRating = &ratingsData->ratings[i];
+            if (currentRating->titleId == titleId) {
+                foundIndex = i;
+            }
+        }
+        if (foundIndex==-1) {
+            printf("Review for this title is not found!\n");
+        }
+    }while (foundIndex==-1);
+
+    for (int i=foundIndex;i<ratingsData->ratingsCount;i++) {
+        ratingsData->ratings[i]=ratingsData->ratings[i+1];
+    }
+    printf("RATING DELETED!\n");
+    (ratingsData->ratingsCount)--;
+
+    //Update ratings file
+    FILE *fpRatings = fopen("../db/ratings.txt", "w");
+
+    if (fpRatings == nullptr) {
+        fprintf(stderr, "Could not open ratings.txt\n");
+        return;
+    }
+
+    for (int i = 0; i < ratingsData->ratingsCount; i++) {
+        rating_t *currentRating = &ratingsData->ratings[i];
+        fprintf(fpRatings, "%d|%d|%d|%s\n", currentRating->userId, currentRating->titleId, currentRating->score,
+                currentRating->comment);
+    }
+    fclose(fpRatings);
+
 }

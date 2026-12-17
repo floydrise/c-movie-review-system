@@ -278,7 +278,6 @@ void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsDat
     askForTitle(&titleId, titlesData);
     // pointer to the name of the title
     char *titleName = nullptr;
-
     // get the title name
     for (int i = 0; i < titlesData->titlesCount; ++i) {
         if (titleId == titlesData->titles[i].id) {

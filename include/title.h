@@ -12,13 +12,7 @@ typedef struct usersData usersData_t;
 typedef enum titleType : int { typeMovie = 1, typeSeries } titleType;
 
 
-/**
- * @brief Represents a movie or series in the rating platform.
- *
- * Stores the metadata associated with a title, including its
- * unique identifier, name, type, release year, genre, director,
- * and duration.
- */
+// Stores metadata for a movie or series.
 typedef struct title {
     int id;
     char name[TITLE_NAME_LEN];
@@ -29,73 +23,50 @@ typedef struct title {
     int duration;
 } title_t;
 
+// Holds the platform's titles and their count.
 typedef struct titlesData {
     title_t titles[TITLES_MAX_SIZE];
     int titlesCount;
 } titlesData_t;
 
-/**
- * @brief Initialises a title structure with the provided values.
- *
- * Copies the supplied title information into an existing title_t structure.
- * String fields are copied with a maximum length to prevent buffer overflow
- * and are explicitly null-terminated.
- *
- * @param t Pointer to the title structure to initialise.
- * @param id Unique identifier assigned to the title.
- * @param name Title name.
- * @param type Title type (movie or series).
- * @param releaseYear Year the title was released.
- * @param genre Title genre.
- * @param director Name of the title's director.
- * @param duration Duration in minutes (movie) or number of episodes (series).
- */
+
+// Initialises a title with its identifying and descriptive details.
 void createTitle(title_t *t, int id, const char *name, titleType type, int releaseYear,
                  const char *genre,
                  const char *director,
                  int duration);
 
-/**
- * @brief Prints the information of a title to stdout.
- *
- * Displays the title's ID, name, type, release year, genre,
- * director, and duration.
- *
- * @param t Pointer to the title structure to print.
- */
+// Prints a title's details.
 void printTitle(const title_t *t);
 
-/**
- * @brief Collects title information from the user and inserts it into the database.
- *
- * Prompts the user for title details, assigns a unique ID based on the
- * currently loaded titles, appends the title information to titles.txt,
- * and adds the title to the in-memory titles array.
- *
- * @param t Pointer to the title structure to populate.
- * @param titlesData Titles and their current count.
- *
- * @return true if the title was successfully written and inserted;
- *         false if the database file could not be opened.
- */
+// Prompts for a title and saves it to the database and in-memory collection.
 bool insertTitle(title_t *t, titlesData_t *titlesData);
 
+// Loads titles from the database into memory.
 void getAllTitles(titlesData_t *titlesData);
 
+// Removes a title from the database and in-memory collection by ID.
 void deleteTitleById(titlesData_t *titlesData, int titleId);
 
+// Prompts for and validates a title ID.
 bool askForTitle(int *titleId, const titlesData_t *titlesData);
 
+// Displays ratings and reviewer names for a selected title.
 void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsData, usersData_t *userData);
 
+// Prompts the user to select a title search filter.
 void filterTitlesMenu(titlesData_t *titlesData);
 
+// Searches titles by genre.
 void searchTitleByGenre(const titlesData_t *titlesData);
 
+// Searches titles by movie or series type.
 void searchTitleByType(titlesData_t *titlesData);
 
+// Searches titles by release year.
 void searchTitleByYear(const titlesData_t *titlesData);
 
+// Searches titles by genre, type, and release year.
 void searchTitleByAll(const titlesData_t *titlesData);
 
 #endif //RATING_PLATFORM_PROJECT_TITLE_H
