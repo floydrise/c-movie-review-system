@@ -59,83 +59,104 @@ bool insertTitle(title_t *t, titlesData_t *titlesData) {
     // handle ID
     t->id = titlesData->titles[titlesData->titlesCount - 1].id + 1;
 
-    // handle title name
-    {
-        printf("Enter title name (prohibited character: '|'): ");
-        //! use fgets() to prevent buffer overflow
-        fgets(t->name, TITLE_NAME_LEN, stdin);
-        //! remove trailing new line
-        t->name[strcspn(t->name, "\n")] = 0;
-    }
+    bool exists = false;
+    while (true) {
+        // handle title name
+        {
+            printf("Enter title name (prohibited character: '|'): ");
+            //! use fgets() to prevent buffer overflow
+            fgets(t->name, TITLE_NAME_LEN, stdin);
+            //! remove trailing new line
+            t->name[strcspn(t->name, "\n")] = 0;
+        }
 
-    // handle type (movie/series)
-    {
-        do {
-            printf("Select title type\n");
-            printf("1. Movie\n");
-            printf("2. Series\n");
-            printf("Choice: ");
+        // handle type (movie/series)
+        {
+            do {
+                printf("Select title type\n");
+                printf("1. Movie\n");
+                printf("2. Series\n");
+                printf("Choice: ");
 
-            res = scanf("%d", &mode);
-            clearBufferIntegers(res);
-        } while (res != 1 || mode < 1 || mode > 2);
+                res = scanf("%d", &mode);
+                clearBufferIntegers(res);
+            } while (res != 1 || mode < 1 || mode > 2);
 
-        t->type = mode == 1 ? typeMovie : typeSeries;
-    }
+            t->type = mode == 1 ? typeMovie : typeSeries;
+        }
 
-    // handle release year
-    {
-        // get current year
-        // more info on: https://www.w3schools.com/c/c_date_time.php
-        // example 2 used
-        const time_t now = time(nullptr);
-        const struct tm *localNow = localtime(&now);
-        const int currentYear = localNow->tm_year + 1900;
+        // handle release year
+        {
+            // get current year
+            // more info on: https://www.w3schools.com/c/c_date_time.php
+            // example 2 used
+            const time_t now = time(nullptr);
+            const struct tm *localNow = localtime(&now);
+            const int currentYear = localNow->tm_year + 1900;
 
-        int inReleaseYear = 0;
+            int inReleaseYear = 0;
 
-        do {
-            printf("Enter release year (1900 - %d): ", currentYear);
+            do {
+                printf("Enter release year (1900 - %d): ", currentYear);
 
-            res = scanf("%d", &inReleaseYear);
-            clearBufferIntegers(res);
+                res = scanf("%d", &inReleaseYear);
+                clearBufferIntegers(res);
 
-            if (res == 1 && (inReleaseYear < 1900 || inReleaseYear > currentYear)) {
-                printf("Invalid input! Should be between 1900 and %d\n", currentYear);
+                if (res == 1 && (inReleaseYear < 1900 || inReleaseYear > currentYear)) {
+                    printf("Invalid input! Should be between 1900 and %d\n", currentYear);
+                }
+            } while (res != 1 || inReleaseYear < 1900 || inReleaseYear > currentYear);
+
+            t->releaseYear = inReleaseYear;
+        }
+
+        for (int i = 0; i < titlesData->titlesCount; ++i) {
+            const title_t *currentTitle = &titlesData->titles[i];
+            if (strcmp(currentTitle->name, t->name) == 0 && currentTitle->releaseYear == t->releaseYear) {
+                printf("\nA title like this already exists! Try creating another one.\n\n");
+                exists = true;
+                break;
             }
-        } while (res != 1 || inReleaseYear < 1900 || inReleaseYear > currentYear);
+        }
 
-        t->releaseYear = inReleaseYear;
+        if (exists) {
+            exists = false;
+            continue;
+        };
+
+        // handle genre
+        {
+            printf("Enter genre: ");
+            fgets(t->genre, TITLE_GENRE_LEN, stdin);
+            //! remove trailing new char
+            t->genre[strcspn(t->genre, "\n")] = 0;
+        }
+
+        // handle director
+        {
+            printf("Enter director: ");
+            fgets(t->director, TITLE_DIRECTOR_LEN, stdin);
+            t->director[strcspn(t->director, "\n")] = 0;
+        }
+
+        // handle duration (if movie - minutes, else if series - episodes)
+        {
+            do {
+                printf("Enter duration (number): ");
+
+                res = scanf("%d", &t->duration);
+                clearBufferIntegers(res);
+
+                if (res == 1 && t->duration <= 0) {
+                    printf("Duration must be greater than zero!\n");
+                }
+            } while (res != 1 || t->duration <= 0);
+        }
+
+
+        break;
     }
 
-    // handle genre
-    {
-        printf("Enter genre: ");
-        fgets(t->genre, TITLE_GENRE_LEN, stdin);
-        //! remove trailing new char
-        t->genre[strcspn(t->genre, "\n")] = 0;
-    }
-
-    // handle director
-    {
-        printf("Enter director: ");
-        fgets(t->director, TITLE_DIRECTOR_LEN, stdin);
-        t->director[strcspn(t->director, "\n")] = 0;
-    }
-
-    // handle duration (if movie - minutes, else if series - episodes)
-    {
-        do {
-            printf("Enter duration (number): ");
-
-            res = scanf("%d", &t->duration);
-            clearBufferIntegers(res);
-
-            if (res == 1 && t->duration <= 0) {
-                printf("Duration must be greater than zero!\n");
-            }
-        } while (res != 1 || t->duration <= 0);
-    }
 
     // write to titles.txt
     fprintf(fptr, "%d|%s|%s|%d|%s|%s|%d\n",
@@ -272,6 +293,7 @@ bool askForTitle(int *titleId, const titlesData_t *titlesData) {
 }
 
 void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsData, usersData_t *userData) {
+    int countTitleReviews = 0;
     // hold the title id
     int titleId;
     // ask for user input
@@ -303,8 +325,10 @@ void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsDat
             printf("Score: %d\n", currentRating->score);
             printf("Comment: %s\n", currentRating->comment);
             printf("\n");
+            countTitleReviews++;
         }
     }
+    if (countTitleReviews == 0) printf("No reviews were found. Try another title.\n");
 }
 
 void searchTitleByGenre(const titlesData_t *titlesData) {
@@ -390,8 +414,10 @@ void searchTitleByYear(const titlesData_t *titlesData) {
 
     while (exit != 'n') {
         printf("Input release year: ");
-        scanf("%d", &inputYear);
-        clearBuffer();
+        int res = scanf("%d", &inputYear);
+        if (!clearBufferIntegers(res)) {
+            continue;
+        }
 
         if (inputYear < 1900 || inputYear > currentYear) {
             printf("Release year should be between 1900 and %d. Try again!\n", currentYear);
