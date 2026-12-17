@@ -3,3 +3,13 @@
 2|Breaking Bad|series|2008|drama|Vince Gilligan|62
 3|The Godfather|movie|1972|drama|Francis Ford Coppola|175
 4|Planet Earth|series|2006|documentary|Alastair Fothergill|11
+5|The Dark Knight|movie|2008|superhero|Christopher Nolan|152
+6|Interstellar|movie|2014|science fiction|Christopher Nolan|169
+7|Stranger Things|series|2016|science fiction|The Duffer Brothers|34
+8|The Shawshank Redemption|movie|1994|drama|Frank Darabont|142
+9|Pulp Fiction|movie|1994|crime|Quentin Tarantino|154
+10|Blue Planet II|series|2017|documentary|James Honeyborne|7
+11|Parasite|movie|2019|thriller|Bong Joon-ho|132
+12|The Crown|series|2016|historical drama|Peter Morgan|60
+13|Spirited Away|movie|2001|animation|Hayao Miyazaki|125
+14|Chernobyl|series|2019|historical drama|Craig Mazin|5
