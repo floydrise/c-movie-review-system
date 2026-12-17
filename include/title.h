@@ -27,12 +27,15 @@ typedef struct title {
     char genre[TITLE_GENRE_LEN];
     char director[TITLE_DIRECTOR_LEN];
     int duration;
+    int ratingsCount;
+    int sumRating;
 } title_t;
 
 typedef struct titlesData {
     title_t titles[TITLES_MAX_SIZE];
     int titlesCount;
 } titlesData_t;
+
 
 /**
  * @brief Initialises a title structure with the provided values.

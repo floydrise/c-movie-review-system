@@ -278,11 +278,12 @@ void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsDat
     askForTitle(&titleId, titlesData);
     // pointer to the name of the title
     char *titleName = nullptr;
-
+int titleIndex;
     // get the title name
     for (int i = 0; i < titlesData->titlesCount; ++i) {
         if (titleId == titlesData->titles[i].id) {
             titleName = titlesData->titles[i].name;
+            titleIndex=i;
             break;
         }
     }
@@ -292,6 +293,7 @@ void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsDat
     for (int i = 0; i < ratingsData->ratingsCount; ++i) {
         const rating_t *currentRating = &ratingsData->ratings[i];
         if (currentRating->titleId == titleId) {
+
             // find the reviewer's name
             for (int j = 0; j < userData->usersCount; ++j) {
                 user_t *currentUser = &userData->users[j];
@@ -304,6 +306,11 @@ void listTitlesRatings(titlesData_t *titlesData, const ratingsData_t *ratingsDat
             printf("Score: %d\n", currentRating->score);
             printf("Comment: %s\n", currentRating->comment);
             printf("\n");
+
+            //count reviews and total sum
+            titlesData->titles[titleIndex].ratingsCount++;
+            titlesData->titles[titleIndex].sumRating+=currentRating->score;
+
         }
     }
 }

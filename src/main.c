@@ -3,6 +3,7 @@
 #include <time.h>
 
 #include "../include/rating.h"
+#include "../include/statistics.h"
 #include "../include/title.h"
 #include "../include/user.h"
 #include "../include/menus.h"
@@ -88,7 +89,7 @@ int main() {
     getAllUsers(&usersData);
 
    // listTitlesRatings(&titlesData, &ratingsData, &usersData);
-displayRatingsMenu(&usersData,&ratingsData,&titlesData);
-
+//displayRatingsMenu(&usersData,&ratingsData,&titlesData);
+topTitles(&titlesData);
     //filterTitlesMenu(&titlesData);
 }

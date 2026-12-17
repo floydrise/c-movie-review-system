@@ -13,6 +13,7 @@ void createRating(rating_t *rating, int userId, int titleId, const int score, co
     rating->score = score; // rating should be between 1 and 5, make sure you validate when taking user input
     strncpy(rating->comment, comment, COMMENT_LEN - 1);
     rating->comment[COMMENT_LEN - 1] = '\0';
+
 }
 
 void printRating(rating_t *rating) {
